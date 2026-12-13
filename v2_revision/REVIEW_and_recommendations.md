@@ -37,6 +37,56 @@ The revised analysis is `AAN_NeuroOnc_Translation_v2.ipynb` (executed, with outp
 
 ---
 
+## Findings: where neuro-oncology is growing or leading
+
+All figures use the corrected v2 definitions (MEDLINE, MeSH Major Topic, 2000–2025). Period counts come from
+`v2_outputs/trial_publications_master.csv`. The last period (2020–25) is **6 years**, so per-year rates are given where they matter.
+
+### F1. Neuro-oncology research output grew faster than neurology as a whole
+* Primary research articles (layer L4) rose from **1,231 in 2000 to 5,465 in 2025 (×4.4)**, against ×3.6 for all neurology.
+* Neuro-oncology's share of all neurology primary research rose from **7.7% to 9.5%**: **+1.03% per year (95% CI 0.76 to 1.31, p < 0.001)**.
+* That is the **second-fastest share growth of the five** (Stroke +1.15%/yr; Dementia +0.88%; Movement +0.07%; Neuromuscular −0.57%).
+* The result holds in every sensitivity analysis (§6d), so it is not an artefact of COVID years, 2025 indexing lag or automated indexing.
+
+### F2. Neuro-oncology has the most early-phase (first-in-human) trial portfolio in neurology
+* **34% (95% CI 32–36%)** of phase-labelled neuro-oncology trial publications are phase 0, I or I/II, against 14–24% in the
+  other four (Stroke 14%, Neuromuscular 20%, Dementia 24%, Movement 24%).
+* The early-phase lead is stable over time (33% in 2000–12, 35% in 2013–25), while Stroke's fell from 21% to 11%.
+* Early-phase publications grew in absolute numbers too: 104 in 2000–04 (≈21/yr) → 236 in 2020–25 (≈39/yr).
+* **Phase I** publications alone roughly doubled, from 73 (≈15/yr) to 174 (≈29/yr).
+
+### F3. Late-phase (phase III) output is rising
+* Phase III and II/III publications rose from **35 in 2000–04 (≈7/yr) to 112 in 2020–25 (≈19/yr), about ×2.7**.
+* Among phase-labelled trials, the phase III / II/III share rose from **12% (2000–12) to 18% (2013–25)**.
+* So the pipeline is filling at both ends: more first-in-human trials *and* more confirmatory trials.
+
+### F4. Trial design quality is improving
+* Randomised trials rose from **17% of neuro-oncology trial publications in 2000–04 to 37% in 2020–25**, more than doubling the share.
+  In counts: 118 → 353 (≈24/yr → ≈59/yr).
+* Trial-registry linkage (an NCT number in the record) rose from **0% in 2000–04 to 45% in 2020–25**, higher than the comparators'
+  2013–25 average (21–29%).
+
+### F5. Neuro-oncology reports trial phase far more transparently than the rest of neurology
+* **59% of neuro-oncology trial publications state a phase** (2013–25), up from 45% (2000–12).
+* The other four state a phase in only 5–25% of trial publications.
+* This makes neuro-oncology the most traceable field from bench to bedside, and it is why the phase analyses (F2, F3) are most reliable for neuro-oncology.
+
+### F6. Neuro-oncology's trial output is steady, and the most cleanly retrieved
+* Trial publications are flat at **106–220 per year (mean 175)**: APC +0.37%/yr (95% CI −1.21 to 1.97). There is no absolute decline.
+* Neuro-oncology has the **highest recall against ClinicalTrials.gov (73%, stable at 75% → 72%)**, and very little overlap with other
+  fields (at most 27 shared records, with Stroke). Its counts are the most trustworthy of the five.
+
+### How to present these honestly
+Pair them with the main result: the **share** of neurology trial publications and trials per research article fell
+(§6a). Together they tell one coherent story:
+
+> *Neuro-oncology research grew faster than most of neurology, and its trials became earlier-phase, more often randomised,
+> registered, and late-phase. But total trial output did not grow with the research base: a translation gap, not a slowdown.*
+
+Pick the headline outcome with your mentor **before** finalising, state it as the primary outcome, and report the others as secondary.
+
+---
+
 ## 1. PRISMA: is it a proper PRISMA, and does it serve the objective?
 
 **Verdict: no, in its current form.** It is not a proper PRISMA diagram and would not survive peer review.
