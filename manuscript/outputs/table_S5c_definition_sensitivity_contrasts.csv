@@ -1,0 +1,49 @@
+analysis,outcome,field,ratio_pct,lo,hi,p,p_fdr
+Main analysis (reproduced),share of neurology trials,Vascular/Stroke,2.9251,1.9467,3.913,0.0,0.0
+Main analysis (reproduced),share of neurology trials,Cognitive/Dementia,0.966,-0.3134,2.2617,0.1395,0.186
+Main analysis (reproduced),share of neurology trials,Movement Disorders,-0.1987,-0.9836,0.5923,0.6214,0.6214
+Main analysis (reproduced),share of neurology trials,Neuromuscular,1.4426,0.2035,2.6971,0.0224,0.0447
+Main analysis (reproduced),trials per primary article,Vascular/Stroke,2.8529,1.7387,3.9793,0.0,0.0
+Main analysis (reproduced),trials per primary article,Cognitive/Dementia,1.171,0.0988,2.2546,0.0322,0.043
+Main analysis (reproduced),trials per primary article,Movement Disorders,0.799,-0.0673,1.6728,0.0708,0.0708
+Main analysis (reproduced),trials per primary article,Neuromuscular,3.1424,1.9968,4.3009,0.0,0.0
+Neuro-oncology without CNS metastases (MeSH or text),share of neurology trials,Vascular/Stroke,3.5227,2.4565,4.6,0.0,0.0
+Neuro-oncology without CNS metastases (MeSH or text),share of neurology trials,Cognitive/Dementia,1.5519,0.227,2.8943,0.0215,0.0287
+Neuro-oncology without CNS metastases (MeSH or text),share of neurology trials,Movement Disorders,0.3818,-0.4707,1.2417,0.3811,0.3811
+Neuro-oncology without CNS metastases (MeSH or text),share of neurology trials,Neuromuscular,2.0307,0.7,3.379,0.0027,0.0054
+Neuro-oncology without CNS metastases (MeSH or text),trials per primary article,Vascular/Stroke,3.2521,2.0473,4.4712,0.0,0.0
+Neuro-oncology without CNS metastases (MeSH or text),trials per primary article,Cognitive/Dementia,1.5637,0.473,2.6663,0.0049,0.0065
+Neuro-oncology without CNS metastases (MeSH or text),trials per primary article,Movement Disorders,1.1903,0.247,2.1424,0.0133,0.0133
+Neuro-oncology without CNS metastases (MeSH or text),trials per primary article,Neuromuscular,3.5428,2.3146,4.7857,0.0,0.0
+"Same, metastasis trials also removed from the all-neurology denominator",share of neurology trials,Vascular/Stroke,3.5227,2.4566,4.5999,0.0,0.0
+"Same, metastasis trials also removed from the all-neurology denominator",share of neurology trials,Cognitive/Dementia,1.5516,0.2269,2.8938,0.0215,0.0287
+"Same, metastasis trials also removed from the all-neurology denominator",share of neurology trials,Movement Disorders,0.3816,-0.4709,1.2414,0.3814,0.3814
+"Same, metastasis trials also removed from the all-neurology denominator",share of neurology trials,Neuromuscular,2.0304,0.7,3.3785,0.0027,0.0054
+"Same, metastasis trials also removed from the all-neurology denominator",trials per primary article,Vascular/Stroke,3.2521,2.0473,4.4712,0.0,0.0
+"Same, metastasis trials also removed from the all-neurology denominator",trials per primary article,Cognitive/Dementia,1.5637,0.473,2.6663,0.0049,0.0065
+"Same, metastasis trials also removed from the all-neurology denominator",trials per primary article,Movement Disorders,1.1903,0.247,2.1424,0.0133,0.0133
+"Same, metastasis trials also removed from the all-neurology denominator",trials per primary article,Neuromuscular,3.5428,2.3146,4.7857,0.0,0.0
+Neuro-oncology without CNS metastases (MeSH subheading only),share of neurology trials,Vascular/Stroke,3.1841,2.1541,4.2246,0.0,0.0
+Neuro-oncology without CNS metastases (MeSH subheading only),share of neurology trials,Cognitive/Dementia,1.2196,-0.1172,2.5742,0.0739,0.0986
+Neuro-oncology without CNS metastases (MeSH subheading only),share of neurology trials,Movement Disorders,0.0543,-0.8487,0.9655,0.9066,0.9066
+Neuro-oncology without CNS metastases (MeSH subheading only),share of neurology trials,Neuromuscular,1.6963,0.3604,3.05,0.0127,0.0253
+Neuro-oncology without CNS metastases (MeSH subheading only),trials per primary article,Vascular/Stroke,3.1123,1.9256,4.3128,0.0,0.0
+Neuro-oncology without CNS metastases (MeSH subheading only),trials per primary article,Cognitive/Dementia,1.4262,0.3025,2.5625,0.0127,0.017
+Neuro-oncology without CNS metastases (MeSH subheading only),trials per primary article,Movement Disorders,1.0531,0.0957,2.0198,0.031,0.031
+Neuro-oncology without CNS metastases (MeSH subheading only),trials per primary article,Neuromuscular,3.4026,2.1633,4.6569,0.0,0.0
+Neuro-oncology with pituitary neoplasms added,share of neurology trials,Vascular/Stroke,3.0845,2.1445,4.0331,0.0,0.0
+Neuro-oncology with pituitary neoplasms added,share of neurology trials,Cognitive/Dementia,1.1226,-0.0704,2.3298,0.0652,0.087
+Neuro-oncology with pituitary neoplasms added,share of neurology trials,Movement Disorders,-0.0453,-0.7644,0.6791,0.9022,0.9022
+Neuro-oncology with pituitary neoplasms added,share of neurology trials,Neuromuscular,1.6006,0.4546,2.7597,0.0061,0.0122
+Neuro-oncology with pituitary neoplasms added,trials per primary article,Vascular/Stroke,2.8785,1.776,3.993,0.0,0.0
+Neuro-oncology with pituitary neoplasms added,trials per primary article,Cognitive/Dementia,1.1962,0.1912,2.2112,0.0195,0.026
+Neuro-oncology with pituitary neoplasms added,trials per primary article,Movement Disorders,0.8242,0.012,1.6429,0.0467,0.0467
+Neuro-oncology with pituitary neoplasms added,trials per primary article,Neuromuscular,3.1681,2.083,4.2646,0.0,0.0
+Neuromuscular without exclusions,share of neurology trials,Vascular/Stroke,2.9387,1.9692,3.9173,0.0,0.0
+Neuromuscular without exclusions,share of neurology trials,Cognitive/Dementia,0.9815,-0.3064,2.2861,0.1359,0.1811
+Neuromuscular without exclusions,share of neurology trials,Movement Disorders,-0.1949,-0.9779,0.5943,0.6273,0.6273
+Neuromuscular without exclusions,share of neurology trials,Neuromuscular,2.4376,1.5575,3.3254,0.0,0.0
+Neuromuscular without exclusions,trials per primary article,Vascular/Stroke,2.8534,1.7389,3.9801,0.0,0.0
+Neuromuscular without exclusions,trials per primary article,Cognitive/Dementia,1.1714,0.0996,2.2547,0.0321,0.0428
+Neuromuscular without exclusions,trials per primary article,Movement Disorders,0.7997,-0.0661,1.6729,0.0703,0.0703
+Neuromuscular without exclusions,trials per primary article,Neuromuscular,4.0119,3.1112,4.9206,0.0,0.0
