@@ -1,0 +1,6 @@
+subspecialty,n_joinpoints,joinpoints,joinpoint_95CI (if 1),segment_APC_% (share of neurology trials),AAPC_% 2000-2025
+Neuro-oncology,1,[2005],"(2003, 2016)","[4.41, -2.01]",-0.76
+Vascular/Stroke,0,[],"(None, None)",[1.54],1.54
+Cognitive/Dementia,1,[2013],"(2003, 2020)","[-2.5, 1.88]",-0.42
+Movement Disorders,2,"[2006, 2013]","(None, None)","[1.6, -4.46, -0.16]",-0.97
+Neuromuscular,1,[2015],"(2008, 2021)","[-1.71, 3.1]",0.19

@@ -1,0 +1,859 @@
+subspecialty,layer,year,n,count_pdat_v1_method
+Neuro-oncology,L0,2000,3434,3436
+Neuro-oncology,L0,2001,3496,3526
+Neuro-oncology,L0,2002,3359,3404
+Neuro-oncology,L0,2003,3676,3735
+Neuro-oncology,L0,2004,3852,3957
+Neuro-oncology,L0,2005,4139,4374
+Neuro-oncology,L0,2006,4268,4639
+Neuro-oncology,L0,2007,4202,4657
+Neuro-oncology,L0,2008,4479,5097
+Neuro-oncology,L0,2009,4947,5635
+Neuro-oncology,L0,2010,5235,6257
+Neuro-oncology,L0,2011,5765,6905
+Neuro-oncology,L0,2012,6066,7180
+Neuro-oncology,L0,2013,6371,7505
+Neuro-oncology,L0,2014,6765,7982
+Neuro-oncology,L0,2015,6891,8144
+Neuro-oncology,L0,2016,6931,8135
+Neuro-oncology,L0,2017,6896,8144
+Neuro-oncology,L0,2018,7332,8518
+Neuro-oncology,L0,2019,7479,8661
+Neuro-oncology,L0,2020,7758,9031
+Neuro-oncology,L0,2021,7832,8961
+Neuro-oncology,L0,2022,7430,8601
+Neuro-oncology,L0,2023,7775,8749
+Neuro-oncology,L0,2024,7893,8819
+Neuro-oncology,L0,2025,7938,8763
+Neuro-oncology,L1,2000,2786,2786
+Neuro-oncology,L1,2001,2885,2909
+Neuro-oncology,L1,2002,2781,2819
+Neuro-oncology,L1,2003,3082,3130
+Neuro-oncology,L1,2004,3229,3320
+Neuro-oncology,L1,2005,3551,3749
+Neuro-oncology,L1,2006,3653,3965
+Neuro-oncology,L1,2007,3571,3958
+Neuro-oncology,L1,2008,3845,4389
+Neuro-oncology,L1,2009,4255,4857
+Neuro-oncology,L1,2010,4567,5469
+Neuro-oncology,L1,2011,5019,6052
+Neuro-oncology,L1,2012,5391,6381
+Neuro-oncology,L1,2013,5698,6713
+Neuro-oncology,L1,2014,6104,7229
+Neuro-oncology,L1,2015,6271,7422
+Neuro-oncology,L1,2016,6337,7428
+Neuro-oncology,L1,2017,6237,7392
+Neuro-oncology,L1,2018,6750,7838
+Neuro-oncology,L1,2019,6910,8009
+Neuro-oncology,L1,2020,7250,8460
+Neuro-oncology,L1,2021,7442,8539
+Neuro-oncology,L1,2022,7289,8430
+Neuro-oncology,L1,2023,7583,8517
+Neuro-oncology,L1,2024,7232,8099
+Neuro-oncology,L1,2025,7582,8380
+Neuro-oncology,L2,2000,2576,2576
+Neuro-oncology,L2,2001,2711,2732
+Neuro-oncology,L2,2002,2584,2618
+Neuro-oncology,L2,2003,2886,2932
+Neuro-oncology,L2,2004,3035,3121
+Neuro-oncology,L2,2005,3352,3532
+Neuro-oncology,L2,2006,3434,3726
+Neuro-oncology,L2,2007,3363,3728
+Neuro-oncology,L2,2008,3586,4105
+Neuro-oncology,L2,2009,4018,4591
+Neuro-oncology,L2,2010,4333,5180
+Neuro-oncology,L2,2011,4758,5739
+Neuro-oncology,L2,2012,5117,6064
+Neuro-oncology,L2,2013,5423,6393
+Neuro-oncology,L2,2014,5850,6927
+Neuro-oncology,L2,2015,6002,7104
+Neuro-oncology,L2,2016,6083,7127
+Neuro-oncology,L2,2017,6000,7122
+Neuro-oncology,L2,2018,6512,7558
+Neuro-oncology,L2,2019,6698,7758
+Neuro-oncology,L2,2020,6987,8157
+Neuro-oncology,L2,2021,7168,8231
+Neuro-oncology,L2,2022,6964,8052
+Neuro-oncology,L2,2023,7231,8141
+Neuro-oncology,L2,2024,7055,7898
+Neuro-oncology,L2,2025,7456,8240
+Neuro-oncology,L3,2000,1349,1349
+Neuro-oncology,L3,2001,1375,1385
+Neuro-oncology,L3,2002,1403,1423
+Neuro-oncology,L3,2003,1533,1555
+Neuro-oncology,L3,2004,1588,1639
+Neuro-oncology,L3,2005,1762,1860
+Neuro-oncology,L3,2006,1829,2009
+Neuro-oncology,L3,2007,1802,2033
+Neuro-oncology,L3,2008,1987,2319
+Neuro-oncology,L3,2009,2236,2610
+Neuro-oncology,L3,2010,2416,3003
+Neuro-oncology,L3,2011,2773,3430
+Neuro-oncology,L3,2012,3044,3625
+Neuro-oncology,L3,2013,3294,3877
+Neuro-oncology,L3,2014,3437,4142
+Neuro-oncology,L3,2015,3706,4421
+Neuro-oncology,L3,2016,3901,4567
+Neuro-oncology,L3,2017,3754,4500
+Neuro-oncology,L3,2018,4154,4902
+Neuro-oncology,L3,2019,4414,5132
+Neuro-oncology,L3,2020,4458,5228
+Neuro-oncology,L3,2021,4710,5433
+Neuro-oncology,L3,2022,4732,5497
+Neuro-oncology,L3,2023,4971,5607
+Neuro-oncology,L3,2024,4876,5516
+Neuro-oncology,L3,2025,5515,6102
+Neuro-oncology,L4,2000,1231,1231
+Neuro-oncology,L4,2001,1242,1252
+Neuro-oncology,L4,2002,1255,1275
+Neuro-oncology,L4,2003,1413,1435
+Neuro-oncology,L4,2004,1457,1508
+Neuro-oncology,L4,2005,1608,1705
+Neuro-oncology,L4,2006,1699,1878
+Neuro-oncology,L4,2007,1687,1917
+Neuro-oncology,L4,2008,1837,2165
+Neuro-oncology,L4,2009,2109,2481
+Neuro-oncology,L4,2010,2266,2851
+Neuro-oncology,L4,2011,2628,3284
+Neuro-oncology,L4,2012,2919,3498
+Neuro-oncology,L4,2013,3185,3764
+Neuro-oncology,L4,2014,3323,4025
+Neuro-oncology,L4,2015,3611,4321
+Neuro-oncology,L4,2016,3670,4330
+Neuro-oncology,L4,2017,3656,4402
+Neuro-oncology,L4,2018,4067,4815
+Neuro-oncology,L4,2019,4330,5048
+Neuro-oncology,L4,2020,4379,5146
+Neuro-oncology,L4,2021,4612,5332
+Neuro-oncology,L4,2022,4624,5384
+Neuro-oncology,L4,2023,4872,5504
+Neuro-oncology,L4,2024,4806,5446
+Neuro-oncology,L4,2025,5465,6051
+Neuro-oncology,L5,2000,128,128
+Neuro-oncology,L5,2001,106,106
+Neuro-oncology,L5,2002,131,132
+Neuro-oncology,L5,2003,146,150
+Neuro-oncology,L5,2004,197,202
+Neuro-oncology,L5,2005,208,220
+Neuro-oncology,L5,2006,198,223
+Neuro-oncology,L5,2007,175,205
+Neuro-oncology,L5,2008,195,240
+Neuro-oncology,L5,2009,178,220
+Neuro-oncology,L5,2010,176,232
+Neuro-oncology,L5,2011,186,247
+Neuro-oncology,L5,2012,189,239
+Neuro-oncology,L5,2013,220,254
+Neuro-oncology,L5,2014,208,255
+Neuro-oncology,L5,2015,188,212
+Neuro-oncology,L5,2016,173,197
+Neuro-oncology,L5,2017,181,215
+Neuro-oncology,L5,2018,194,226
+Neuro-oncology,L5,2019,199,229
+Neuro-oncology,L5,2020,191,213
+Neuro-oncology,L5,2021,171,197
+Neuro-oncology,L5,2022,139,167
+Neuro-oncology,L5,2023,174,187
+Neuro-oncology,L5,2024,137,153
+Neuro-oncology,L5,2025,156,172
+Vascular/Stroke,L0,2000,6756,6760
+Vascular/Stroke,L0,2001,6768,6783
+Vascular/Stroke,L0,2002,7071,7110
+Vascular/Stroke,L0,2003,7750,7942
+Vascular/Stroke,L0,2004,8416,8695
+Vascular/Stroke,L0,2005,8674,9224
+Vascular/Stroke,L0,2006,9365,10146
+Vascular/Stroke,L0,2007,9172,10167
+Vascular/Stroke,L0,2008,9827,11132
+Vascular/Stroke,L0,2009,10734,12018
+Vascular/Stroke,L0,2010,10569,12228
+Vascular/Stroke,L0,2011,11311,13536
+Vascular/Stroke,L0,2012,12281,14740
+Vascular/Stroke,L0,2013,13351,16102
+Vascular/Stroke,L0,2014,13936,16464
+Vascular/Stroke,L0,2015,13937,16560
+Vascular/Stroke,L0,2016,13827,16612
+Vascular/Stroke,L0,2017,14211,16866
+Vascular/Stroke,L0,2018,14173,16658
+Vascular/Stroke,L0,2019,15121,17859
+Vascular/Stroke,L0,2020,16022,19300
+Vascular/Stroke,L0,2021,16389,19620
+Vascular/Stroke,L0,2022,16094,19314
+Vascular/Stroke,L0,2023,15370,18050
+Vascular/Stroke,L0,2024,15659,17959
+Vascular/Stroke,L0,2025,15072,17267
+Vascular/Stroke,L1,2000,5476,5478
+Vascular/Stroke,L1,2001,5432,5445
+Vascular/Stroke,L1,2002,5694,5721
+Vascular/Stroke,L1,2003,6307,6477
+Vascular/Stroke,L1,2004,6689,6933
+Vascular/Stroke,L1,2005,6964,7404
+Vascular/Stroke,L1,2006,7588,8208
+Vascular/Stroke,L1,2007,7430,8243
+Vascular/Stroke,L1,2008,8054,9151
+Vascular/Stroke,L1,2009,8772,9832
+Vascular/Stroke,L1,2010,8690,10058
+Vascular/Stroke,L1,2011,9431,11332
+Vascular/Stroke,L1,2012,10342,12462
+Vascular/Stroke,L1,2013,11348,13749
+Vascular/Stroke,L1,2014,11970,14133
+Vascular/Stroke,L1,2015,11983,14276
+Vascular/Stroke,L1,2016,11833,14267
+Vascular/Stroke,L1,2017,12240,14543
+Vascular/Stroke,L1,2018,12323,14529
+Vascular/Stroke,L1,2019,13238,15696
+Vascular/Stroke,L1,2020,14292,17286
+Vascular/Stroke,L1,2021,14934,18009
+Vascular/Stroke,L1,2022,15093,18178
+Vascular/Stroke,L1,2023,14616,17013
+Vascular/Stroke,L1,2024,12947,15012
+Vascular/Stroke,L1,2025,13945,15988
+Vascular/Stroke,L2,2000,4629,4631
+Vascular/Stroke,L2,2001,4593,4603
+Vascular/Stroke,L2,2002,4887,4910
+Vascular/Stroke,L2,2003,5440,5587
+Vascular/Stroke,L2,2004,5804,6017
+Vascular/Stroke,L2,2005,6083,6433
+Vascular/Stroke,L2,2006,6668,7145
+Vascular/Stroke,L2,2007,6464,7112
+Vascular/Stroke,L2,2008,7074,8024
+Vascular/Stroke,L2,2009,7785,8681
+Vascular/Stroke,L2,2010,7708,8874
+Vascular/Stroke,L2,2011,8292,9978
+Vascular/Stroke,L2,2012,9166,11059
+Vascular/Stroke,L2,2013,10126,12300
+Vascular/Stroke,L2,2014,10665,12539
+Vascular/Stroke,L2,2015,10600,12654
+Vascular/Stroke,L2,2016,10534,12638
+Vascular/Stroke,L2,2017,10986,13040
+Vascular/Stroke,L2,2018,11087,13055
+Vascular/Stroke,L2,2019,11947,14139
+Vascular/Stroke,L2,2020,12960,15718
+Vascular/Stroke,L2,2021,13653,16544
+Vascular/Stroke,L2,2022,13919,16766
+Vascular/Stroke,L2,2023,13383,15583
+Vascular/Stroke,L2,2024,11867,13711
+Vascular/Stroke,L2,2025,12410,14263
+Vascular/Stroke,L3,2000,2266,2268
+Vascular/Stroke,L3,2001,2356,2356
+Vascular/Stroke,L3,2002,2497,2512
+Vascular/Stroke,L3,2003,2764,2860
+Vascular/Stroke,L3,2004,3021,3164
+Vascular/Stroke,L3,2005,3299,3532
+Vascular/Stroke,L3,2006,3390,3718
+Vascular/Stroke,L3,2007,3426,3849
+Vascular/Stroke,L3,2008,3812,4442
+Vascular/Stroke,L3,2009,4358,4987
+Vascular/Stroke,L3,2010,4395,5171
+Vascular/Stroke,L3,2011,4796,5852
+Vascular/Stroke,L3,2012,5183,6410
+Vascular/Stroke,L3,2013,5747,7058
+Vascular/Stroke,L3,2014,6104,7313
+Vascular/Stroke,L3,2015,6217,7537
+Vascular/Stroke,L3,2016,6496,7937
+Vascular/Stroke,L3,2017,6875,8292
+Vascular/Stroke,L3,2018,6889,8186
+Vascular/Stroke,L3,2019,7576,9068
+Vascular/Stroke,L3,2020,8198,10105
+Vascular/Stroke,L3,2021,8978,11030
+Vascular/Stroke,L3,2022,9542,11519
+Vascular/Stroke,L3,2023,9243,10736
+Vascular/Stroke,L3,2024,8118,9463
+Vascular/Stroke,L3,2025,9252,10618
+Vascular/Stroke,L4,2000,1975,1977
+Vascular/Stroke,L4,2001,2018,2018
+Vascular/Stroke,L4,2002,2130,2145
+Vascular/Stroke,L4,2003,2398,2493
+Vascular/Stroke,L4,2004,2606,2749
+Vascular/Stroke,L4,2005,2922,3152
+Vascular/Stroke,L4,2006,2992,3317
+Vascular/Stroke,L4,2007,3039,3459
+Vascular/Stroke,L4,2008,3398,4025
+Vascular/Stroke,L4,2009,3948,4570
+Vascular/Stroke,L4,2010,3990,4762
+Vascular/Stroke,L4,2011,4349,5390
+Vascular/Stroke,L4,2012,4711,5926
+Vascular/Stroke,L4,2013,5328,6631
+Vascular/Stroke,L4,2014,5759,6964
+Vascular/Stroke,L4,2015,5841,7154
+Vascular/Stroke,L4,2016,6141,7579
+Vascular/Stroke,L4,2017,6588,8002
+Vascular/Stroke,L4,2018,6604,7897
+Vascular/Stroke,L4,2019,7231,8717
+Vascular/Stroke,L4,2020,7899,9802
+Vascular/Stroke,L4,2021,8640,10684
+Vascular/Stroke,L4,2022,9262,11236
+Vascular/Stroke,L4,2023,8971,10459
+Vascular/Stroke,L4,2024,7948,9292
+Vascular/Stroke,L4,2025,9061,10415
+Vascular/Stroke,L5,2000,285,285
+Vascular/Stroke,L5,2001,313,313
+Vascular/Stroke,L5,2002,335,337
+Vascular/Stroke,L5,2003,330,353
+Vascular/Stroke,L5,2004,342,367
+Vascular/Stroke,L5,2005,442,462
+Vascular/Stroke,L5,2006,329,360
+Vascular/Stroke,L5,2007,368,420
+Vascular/Stroke,L5,2008,416,476
+Vascular/Stroke,L5,2009,402,457
+Vascular/Stroke,L5,2010,389,451
+Vascular/Stroke,L5,2011,447,542
+Vascular/Stroke,L5,2012,531,675
+Vascular/Stroke,L5,2013,623,765
+Vascular/Stroke,L5,2014,643,753
+Vascular/Stroke,L5,2015,557,681
+Vascular/Stroke,L5,2016,587,719
+Vascular/Stroke,L5,2017,626,742
+Vascular/Stroke,L5,2018,557,642
+Vascular/Stroke,L5,2019,622,738
+Vascular/Stroke,L5,2020,578,701
+Vascular/Stroke,L5,2021,583,728
+Vascular/Stroke,L5,2022,654,778
+Vascular/Stroke,L5,2023,612,692
+Vascular/Stroke,L5,2024,557,656
+Vascular/Stroke,L5,2025,673,788
+Cognitive/Dementia,L0,2000,3879,3888
+Cognitive/Dementia,L0,2001,4037,4058
+Cognitive/Dementia,L0,2002,4250,4280
+Cognitive/Dementia,L0,2003,4379,4437
+Cognitive/Dementia,L0,2004,4789,4952
+Cognitive/Dementia,L0,2005,4737,5110
+Cognitive/Dementia,L0,2006,5059,5518
+Cognitive/Dementia,L0,2007,5013,5596
+Cognitive/Dementia,L0,2008,5444,6028
+Cognitive/Dementia,L0,2009,5719,6384
+Cognitive/Dementia,L0,2010,6223,7104
+Cognitive/Dementia,L0,2011,6534,7643
+Cognitive/Dementia,L0,2012,6864,8014
+Cognitive/Dementia,L0,2013,7263,8601
+Cognitive/Dementia,L0,2014,7551,8921
+Cognitive/Dementia,L0,2015,7704,9110
+Cognitive/Dementia,L0,2016,8116,9517
+Cognitive/Dementia,L0,2017,8441,9881
+Cognitive/Dementia,L0,2018,8769,10222
+Cognitive/Dementia,L0,2019,9461,10942
+Cognitive/Dementia,L0,2020,10222,11930
+Cognitive/Dementia,L0,2021,10576,12268
+Cognitive/Dementia,L0,2022,11376,13031
+Cognitive/Dementia,L0,2023,11749,13305
+Cognitive/Dementia,L0,2024,12191,13609
+Cognitive/Dementia,L0,2025,12385,14031
+Cognitive/Dementia,L1,2000,3154,3157
+Cognitive/Dementia,L1,2001,3260,3276
+Cognitive/Dementia,L1,2002,3525,3547
+Cognitive/Dementia,L1,2003,3505,3549
+Cognitive/Dementia,L1,2004,3937,4076
+Cognitive/Dementia,L1,2005,3845,4166
+Cognitive/Dementia,L1,2006,4205,4589
+Cognitive/Dementia,L1,2007,4101,4590
+Cognitive/Dementia,L1,2008,4439,4921
+Cognitive/Dementia,L1,2009,4719,5256
+Cognitive/Dementia,L1,2010,5108,5829
+Cognitive/Dementia,L1,2011,5408,6317
+Cognitive/Dementia,L1,2012,5674,6680
+Cognitive/Dementia,L1,2013,6157,7294
+Cognitive/Dementia,L1,2014,6442,7635
+Cognitive/Dementia,L1,2015,6620,7858
+Cognitive/Dementia,L1,2016,6921,8104
+Cognitive/Dementia,L1,2017,7144,8373
+Cognitive/Dementia,L1,2018,7548,8758
+Cognitive/Dementia,L1,2019,8072,9351
+Cognitive/Dementia,L1,2020,9063,10657
+Cognitive/Dementia,L1,2021,9677,11316
+Cognitive/Dementia,L1,2022,11181,12827
+Cognitive/Dementia,L1,2023,11636,13135
+Cognitive/Dementia,L1,2024,10896,12144
+Cognitive/Dementia,L1,2025,10889,12370
+Cognitive/Dementia,L2,2000,3039,3041
+Cognitive/Dementia,L2,2001,3091,3105
+Cognitive/Dementia,L2,2002,3355,3374
+Cognitive/Dementia,L2,2003,3323,3364
+Cognitive/Dementia,L2,2004,3750,3877
+Cognitive/Dementia,L2,2005,3629,3915
+Cognitive/Dementia,L2,2006,3950,4300
+Cognitive/Dementia,L2,2007,3874,4315
+Cognitive/Dementia,L2,2008,4152,4589
+Cognitive/Dementia,L2,2009,4400,4891
+Cognitive/Dementia,L2,2010,4747,5409
+Cognitive/Dementia,L2,2011,5037,5867
+Cognitive/Dementia,L2,2012,5218,6143
+Cognitive/Dementia,L2,2013,5671,6710
+Cognitive/Dementia,L2,2014,5974,7062
+Cognitive/Dementia,L2,2015,6039,7179
+Cognitive/Dementia,L2,2016,6361,7428
+Cognitive/Dementia,L2,2017,6547,7634
+Cognitive/Dementia,L2,2018,6846,7923
+Cognitive/Dementia,L2,2019,7292,8447
+Cognitive/Dementia,L2,2020,8149,9577
+Cognitive/Dementia,L2,2021,8673,10177
+Cognitive/Dementia,L2,2022,9799,11262
+Cognitive/Dementia,L2,2023,10145,11475
+Cognitive/Dementia,L2,2024,9881,11017
+Cognitive/Dementia,L2,2025,9971,11322
+Cognitive/Dementia,L3,2000,1788,1789
+Cognitive/Dementia,L3,2001,1852,1863
+Cognitive/Dementia,L3,2002,2004,2019
+Cognitive/Dementia,L3,2003,1996,2023
+Cognitive/Dementia,L3,2004,2239,2344
+Cognitive/Dementia,L3,2005,2241,2464
+Cognitive/Dementia,L3,2006,2401,2654
+Cognitive/Dementia,L3,2007,2408,2745
+Cognitive/Dementia,L3,2008,2682,3022
+Cognitive/Dementia,L3,2009,2938,3300
+Cognitive/Dementia,L3,2010,3127,3620
+Cognitive/Dementia,L3,2011,3322,3908
+Cognitive/Dementia,L3,2012,3484,4166
+Cognitive/Dementia,L3,2013,3716,4501
+Cognitive/Dementia,L3,2014,3856,4646
+Cognitive/Dementia,L3,2015,4023,4840
+Cognitive/Dementia,L3,2016,4278,5051
+Cognitive/Dementia,L3,2017,4407,5147
+Cognitive/Dementia,L3,2018,4642,5398
+Cognitive/Dementia,L3,2019,4809,5624
+Cognitive/Dementia,L3,2020,5569,6621
+Cognitive/Dementia,L3,2021,5959,7032
+Cognitive/Dementia,L3,2022,7010,8032
+Cognitive/Dementia,L3,2023,7129,8095
+Cognitive/Dementia,L3,2024,7086,7928
+Cognitive/Dementia,L3,2025,7392,8399
+Cognitive/Dementia,L4,2000,1652,1653
+Cognitive/Dementia,L4,2001,1696,1707
+Cognitive/Dementia,L4,2002,1827,1841
+Cognitive/Dementia,L4,2003,1798,1824
+Cognitive/Dementia,L4,2004,2016,2121
+Cognitive/Dementia,L4,2005,2027,2249
+Cognitive/Dementia,L4,2006,2220,2472
+Cognitive/Dementia,L4,2007,2248,2582
+Cognitive/Dementia,L4,2008,2493,2825
+Cognitive/Dementia,L4,2009,2772,3124
+Cognitive/Dementia,L4,2010,2919,3406
+Cognitive/Dementia,L4,2011,2980,3555
+Cognitive/Dementia,L4,2012,3260,3938
+Cognitive/Dementia,L4,2013,3545,4322
+Cognitive/Dementia,L4,2014,3676,4456
+Cognitive/Dementia,L4,2015,3881,4683
+Cognitive/Dementia,L4,2016,4072,4828
+Cognitive/Dementia,L4,2017,4268,4997
+Cognitive/Dementia,L4,2018,4525,5268
+Cognitive/Dementia,L4,2019,4700,5498
+Cognitive/Dementia,L4,2020,5440,6485
+Cognitive/Dementia,L4,2021,5848,6911
+Cognitive/Dementia,L4,2022,6889,7906
+Cognitive/Dementia,L4,2023,7014,7972
+Cognitive/Dementia,L4,2024,6983,7821
+Cognitive/Dementia,L4,2025,7283,8282
+Cognitive/Dementia,L5,2000,175,175
+Cognitive/Dementia,L5,2001,128,128
+Cognitive/Dementia,L5,2002,201,203
+Cognitive/Dementia,L5,2003,226,228
+Cognitive/Dementia,L5,2004,213,225
+Cognitive/Dementia,L5,2005,202,231
+Cognitive/Dementia,L5,2006,229,245
+Cognitive/Dementia,L5,2007,156,177
+Cognitive/Dementia,L5,2008,196,211
+Cognitive/Dementia,L5,2009,178,193
+Cognitive/Dementia,L5,2010,185,219
+Cognitive/Dementia,L5,2011,207,244
+Cognitive/Dementia,L5,2012,200,251
+Cognitive/Dementia,L5,2013,240,281
+Cognitive/Dementia,L5,2014,229,275
+Cognitive/Dementia,L5,2015,232,280
+Cognitive/Dementia,L5,2016,210,251
+Cognitive/Dementia,L5,2017,222,253
+Cognitive/Dementia,L5,2018,227,263
+Cognitive/Dementia,L5,2019,212,249
+Cognitive/Dementia,L5,2020,200,249
+Cognitive/Dementia,L5,2021,240,292
+Cognitive/Dementia,L5,2022,258,291
+Cognitive/Dementia,L5,2023,217,243
+Cognitive/Dementia,L5,2024,219,256
+Cognitive/Dementia,L5,2025,307,349
+Movement Disorders,L0,2000,2792,2794
+Movement Disorders,L0,2001,2781,2789
+Movement Disorders,L0,2002,3000,3020
+Movement Disorders,L0,2003,3302,3348
+Movement Disorders,L0,2004,3220,3333
+Movement Disorders,L0,2005,3391,3666
+Movement Disorders,L0,2006,3734,4144
+Movement Disorders,L0,2007,3863,4384
+Movement Disorders,L0,2008,3982,4542
+Movement Disorders,L0,2009,4321,4963
+Movement Disorders,L0,2010,4647,5432
+Movement Disorders,L0,2011,4788,5770
+Movement Disorders,L0,2012,4993,5977
+Movement Disorders,L0,2013,5276,6235
+Movement Disorders,L0,2014,5203,6237
+Movement Disorders,L0,2015,5400,6426
+Movement Disorders,L0,2016,5528,6569
+Movement Disorders,L0,2017,5753,6803
+Movement Disorders,L0,2018,5852,6875
+Movement Disorders,L0,2019,6023,7026
+Movement Disorders,L0,2020,6500,7638
+Movement Disorders,L0,2021,6575,7544
+Movement Disorders,L0,2022,6442,7417
+Movement Disorders,L0,2023,6294,7248
+Movement Disorders,L0,2024,6660,7413
+Movement Disorders,L0,2025,6379,7361
+Movement Disorders,L1,2000,2338,2338
+Movement Disorders,L1,2001,2309,2315
+Movement Disorders,L1,2002,2522,2535
+Movement Disorders,L1,2003,2740,2780
+Movement Disorders,L1,2004,2675,2772
+Movement Disorders,L1,2005,2798,3032
+Movement Disorders,L1,2006,3164,3509
+Movement Disorders,L1,2007,3243,3688
+Movement Disorders,L1,2008,3335,3831
+Movement Disorders,L1,2009,3602,4153
+Movement Disorders,L1,2010,3917,4599
+Movement Disorders,L1,2011,4101,4961
+Movement Disorders,L1,2012,4265,5146
+Movement Disorders,L1,2013,4623,5490
+Movement Disorders,L1,2014,4590,5524
+Movement Disorders,L1,2015,4840,5763
+Movement Disorders,L1,2016,4935,5872
+Movement Disorders,L1,2017,5078,6011
+Movement Disorders,L1,2018,5232,6152
+Movement Disorders,L1,2019,5351,6261
+Movement Disorders,L1,2020,5946,7036
+Movement Disorders,L1,2021,6135,7080
+Movement Disorders,L1,2022,6344,7308
+Movement Disorders,L1,2023,6226,7144
+Movement Disorders,L1,2024,5873,6540
+Movement Disorders,L1,2025,5740,6652
+Movement Disorders,L2,2000,2105,2105
+Movement Disorders,L2,2001,2049,2055
+Movement Disorders,L2,2002,2238,2249
+Movement Disorders,L2,2003,2452,2488
+Movement Disorders,L2,2004,2374,2454
+Movement Disorders,L2,2005,2470,2658
+Movement Disorders,L2,2006,2822,3100
+Movement Disorders,L2,2007,2873,3235
+Movement Disorders,L2,2008,2929,3363
+Movement Disorders,L2,2009,3205,3680
+Movement Disorders,L2,2010,3476,4067
+Movement Disorders,L2,2011,3624,4370
+Movement Disorders,L2,2012,3750,4533
+Movement Disorders,L2,2013,4138,4911
+Movement Disorders,L2,2014,4071,4885
+Movement Disorders,L2,2015,4257,5065
+Movement Disorders,L2,2016,4393,5227
+Movement Disorders,L2,2017,4570,5373
+Movement Disorders,L2,2018,4659,5474
+Movement Disorders,L2,2019,4793,5601
+Movement Disorders,L2,2020,5355,6336
+Movement Disorders,L2,2021,5511,6385
+Movement Disorders,L2,2022,5634,6494
+Movement Disorders,L2,2023,5493,6341
+Movement Disorders,L2,2024,5497,6109
+Movement Disorders,L2,2025,5207,6045
+Movement Disorders,L3,2000,1080,1080
+Movement Disorders,L3,2001,1078,1082
+Movement Disorders,L3,2002,1204,1213
+Movement Disorders,L3,2003,1349,1375
+Movement Disorders,L3,2004,1275,1337
+Movement Disorders,L3,2005,1420,1564
+Movement Disorders,L3,2006,1625,1816
+Movement Disorders,L3,2007,1633,1882
+Movement Disorders,L3,2008,1742,2045
+Movement Disorders,L3,2009,1920,2284
+Movement Disorders,L3,2010,2153,2564
+Movement Disorders,L3,2011,2139,2630
+Movement Disorders,L3,2012,2268,2784
+Movement Disorders,L3,2013,2425,2963
+Movement Disorders,L3,2014,2486,3043
+Movement Disorders,L3,2015,2632,3183
+Movement Disorders,L3,2016,2773,3330
+Movement Disorders,L3,2017,2786,3285
+Movement Disorders,L3,2018,2821,3317
+Movement Disorders,L3,2019,2912,3431
+Movement Disorders,L3,2020,3332,3991
+Movement Disorders,L3,2021,3550,4128
+Movement Disorders,L3,2022,3721,4287
+Movement Disorders,L3,2023,3602,4163
+Movement Disorders,L3,2024,3620,4052
+Movement Disorders,L3,2025,3644,4236
+Movement Disorders,L4,2000,994,994
+Movement Disorders,L4,2001,996,1000
+Movement Disorders,L4,2002,1106,1115
+Movement Disorders,L4,2003,1206,1232
+Movement Disorders,L4,2004,1179,1241
+Movement Disorders,L4,2005,1320,1464
+Movement Disorders,L4,2006,1515,1705
+Movement Disorders,L4,2007,1532,1781
+Movement Disorders,L4,2008,1662,1963
+Movement Disorders,L4,2009,1831,2194
+Movement Disorders,L4,2010,2047,2455
+Movement Disorders,L4,2011,2026,2515
+Movement Disorders,L4,2012,2177,2691
+Movement Disorders,L4,2013,2314,2849
+Movement Disorders,L4,2014,2411,2967
+Movement Disorders,L4,2015,2538,3087
+Movement Disorders,L4,2016,2690,3244
+Movement Disorders,L4,2017,2724,3219
+Movement Disorders,L4,2018,2735,3231
+Movement Disorders,L4,2019,2842,3360
+Movement Disorders,L4,2020,3259,3914
+Movement Disorders,L4,2021,3470,4039
+Movement Disorders,L4,2022,3623,4186
+Movement Disorders,L4,2023,3523,4082
+Movement Disorders,L4,2024,3563,3994
+Movement Disorders,L4,2025,3594,4186
+Movement Disorders,L5,2000,155,155
+Movement Disorders,L5,2001,149,149
+Movement Disorders,L5,2002,168,170
+Movement Disorders,L5,2003,192,194
+Movement Disorders,L5,2004,210,227
+Movement Disorders,L5,2005,235,257
+Movement Disorders,L5,2006,242,266
+Movement Disorders,L5,2007,205,230
+Movement Disorders,L5,2008,189,227
+Movement Disorders,L5,2009,211,246
+Movement Disorders,L5,2010,198,230
+Movement Disorders,L5,2011,195,239
+Movement Disorders,L5,2012,204,248
+Movement Disorders,L5,2013,219,263
+Movement Disorders,L5,2014,212,268
+Movement Disorders,L5,2015,216,260
+Movement Disorders,L5,2016,192,231
+Movement Disorders,L5,2017,195,232
+Movement Disorders,L5,2018,191,227
+Movement Disorders,L5,2019,214,250
+Movement Disorders,L5,2020,194,229
+Movement Disorders,L5,2021,195,228
+Movement Disorders,L5,2022,189,220
+Movement Disorders,L5,2023,160,184
+Movement Disorders,L5,2024,190,217
+Movement Disorders,L5,2025,217,249
+Neuromuscular,L0,2000,4612,4623
+Neuromuscular,L0,2001,4727,4757
+Neuromuscular,L0,2002,4707,4744
+Neuromuscular,L0,2003,4682,4755
+Neuromuscular,L0,2004,4899,5035
+Neuromuscular,L0,2005,5064,5356
+Neuromuscular,L0,2006,5256,5714
+Neuromuscular,L0,2007,5469,5992
+Neuromuscular,L0,2008,5654,6267
+Neuromuscular,L0,2009,5827,6527
+Neuromuscular,L0,2010,6037,6869
+Neuromuscular,L0,2011,5976,7031
+Neuromuscular,L0,2012,6452,7571
+Neuromuscular,L0,2013,6661,7928
+Neuromuscular,L0,2014,6835,8013
+Neuromuscular,L0,2015,6629,7761
+Neuromuscular,L0,2016,6770,7873
+Neuromuscular,L0,2017,6915,8198
+Neuromuscular,L0,2018,7128,8304
+Neuromuscular,L0,2019,7332,8562
+Neuromuscular,L0,2020,7976,9472
+Neuromuscular,L0,2021,8192,9560
+Neuromuscular,L0,2022,7916,9148
+Neuromuscular,L0,2023,7218,8301
+Neuromuscular,L0,2024,7507,8435
+Neuromuscular,L0,2025,7091,8143
+Neuromuscular,L1,2000,3812,3817
+Neuromuscular,L1,2001,3883,3910
+Neuromuscular,L1,2002,3902,3934
+Neuromuscular,L1,2003,3831,3890
+Neuromuscular,L1,2004,4040,4151
+Neuromuscular,L1,2005,4219,4465
+Neuromuscular,L1,2006,4393,4771
+Neuromuscular,L1,2007,4619,5062
+Neuromuscular,L1,2008,4768,5304
+Neuromuscular,L1,2009,4920,5494
+Neuromuscular,L1,2010,5084,5783
+Neuromuscular,L1,2011,5044,5969
+Neuromuscular,L1,2012,5604,6599
+Neuromuscular,L1,2013,5852,6972
+Neuromuscular,L1,2014,6007,7066
+Neuromuscular,L1,2015,5892,6893
+Neuromuscular,L1,2016,5938,6914
+Neuromuscular,L1,2017,6124,7278
+Neuromuscular,L1,2018,6393,7457
+Neuromuscular,L1,2019,6535,7650
+Neuromuscular,L1,2020,7230,8642
+Neuromuscular,L1,2021,7662,8984
+Neuromuscular,L1,2022,7704,8906
+Neuromuscular,L1,2023,7039,8059
+Neuromuscular,L1,2024,6515,7359
+Neuromuscular,L1,2025,6592,7582
+Neuromuscular,L2,2000,3527,3531
+Neuromuscular,L2,2001,3563,3587
+Neuromuscular,L2,2002,3541,3572
+Neuromuscular,L2,2003,3461,3509
+Neuromuscular,L2,2004,3651,3751
+Neuromuscular,L2,2005,3786,3988
+Neuromuscular,L2,2006,3961,4267
+Neuromuscular,L2,2007,4129,4496
+Neuromuscular,L2,2008,4225,4684
+Neuromuscular,L2,2009,4414,4905
+Neuromuscular,L2,2010,4567,5177
+Neuromuscular,L2,2011,4511,5329
+Neuromuscular,L2,2012,5062,5974
+Neuromuscular,L2,2013,5337,6365
+Neuromuscular,L2,2014,5471,6428
+Neuromuscular,L2,2015,5325,6242
+Neuromuscular,L2,2016,5399,6295
+Neuromuscular,L2,2017,5650,6719
+Neuromuscular,L2,2018,5792,6762
+Neuromuscular,L2,2019,6014,7042
+Neuromuscular,L2,2020,6651,7964
+Neuromuscular,L2,2021,7141,8403
+Neuromuscular,L2,2022,7088,8214
+Neuromuscular,L2,2023,6458,7434
+Neuromuscular,L2,2024,6162,6957
+Neuromuscular,L2,2025,6091,7027
+Neuromuscular,L3,2000,1473,1476
+Neuromuscular,L3,2001,1517,1535
+Neuromuscular,L3,2002,1560,1582
+Neuromuscular,L3,2003,1546,1578
+Neuromuscular,L3,2004,1587,1648
+Neuromuscular,L3,2005,1710,1820
+Neuromuscular,L3,2006,1762,1917
+Neuromuscular,L3,2007,1887,2102
+Neuromuscular,L3,2008,1967,2218
+Neuromuscular,L3,2009,2054,2331
+Neuromuscular,L3,2010,2209,2554
+Neuromuscular,L3,2011,2221,2674
+Neuromuscular,L3,2012,2474,2984
+Neuromuscular,L3,2013,2607,3158
+Neuromuscular,L3,2014,2683,3201
+Neuromuscular,L3,2015,2700,3217
+Neuromuscular,L3,2016,2845,3354
+Neuromuscular,L3,2017,2953,3539
+Neuromuscular,L3,2018,2992,3525
+Neuromuscular,L3,2019,3133,3719
+Neuromuscular,L3,2020,3496,4245
+Neuromuscular,L3,2021,3863,4611
+Neuromuscular,L3,2022,4120,4834
+Neuromuscular,L3,2023,3828,4438
+Neuromuscular,L3,2024,3722,4232
+Neuromuscular,L3,2025,3921,4567
+Neuromuscular,L4,2000,1307,1310
+Neuromuscular,L4,2001,1352,1370
+Neuromuscular,L4,2002,1383,1405
+Neuromuscular,L4,2003,1403,1435
+Neuromuscular,L4,2004,1433,1494
+Neuromuscular,L4,2005,1512,1621
+Neuromuscular,L4,2006,1571,1723
+Neuromuscular,L4,2007,1703,1917
+Neuromuscular,L4,2008,1764,2009
+Neuromuscular,L4,2009,1881,2152
+Neuromuscular,L4,2010,2032,2376
+Neuromuscular,L4,2011,2038,2484
+Neuromuscular,L4,2012,2281,2784
+Neuromuscular,L4,2013,2436,2983
+Neuromuscular,L4,2014,2534,3049
+Neuromuscular,L4,2015,2489,3003
+Neuromuscular,L4,2016,2691,3198
+Neuromuscular,L4,2017,2843,3427
+Neuromuscular,L4,2018,2872,3403
+Neuromuscular,L4,2019,2998,3584
+Neuromuscular,L4,2020,3378,4124
+Neuromuscular,L4,2021,3738,4480
+Neuromuscular,L4,2022,3954,4663
+Neuromuscular,L4,2023,3711,4315
+Neuromuscular,L4,2024,3618,4127
+Neuromuscular,L4,2025,3840,4484
+Neuromuscular,L5,2000,154,154
+Neuromuscular,L5,2001,140,140
+Neuromuscular,L5,2002,133,133
+Neuromuscular,L5,2003,134,134
+Neuromuscular,L5,2004,151,157
+Neuromuscular,L5,2005,179,188
+Neuromuscular,L5,2006,183,196
+Neuromuscular,L5,2007,150,166
+Neuromuscular,L5,2008,149,173
+Neuromuscular,L5,2009,167,190
+Neuromuscular,L5,2010,167,190
+Neuromuscular,L5,2011,162,199
+Neuromuscular,L5,2012,174,219
+Neuromuscular,L5,2013,206,256
+Neuromuscular,L5,2014,209,240
+Neuromuscular,L5,2015,157,192
+Neuromuscular,L5,2016,177,209
+Neuromuscular,L5,2017,180,219
+Neuromuscular,L5,2018,183,220
+Neuromuscular,L5,2019,212,252
+Neuromuscular,L5,2020,209,250
+Neuromuscular,L5,2021,205,239
+Neuromuscular,L5,2022,188,217
+Neuromuscular,L5,2023,196,227
+Neuromuscular,L5,2024,196,242
+Neuromuscular,L5,2025,274,305
+All neurology (C10),L1,2000,40723,40766
+All neurology (C10),L1,2001,41651,41823
+All neurology (C10),L1,2002,42515,42804
+All neurology (C10),L1,2003,45075,45726
+All neurology (C10),L1,2004,47467,48726
+All neurology (C10),L1,2005,49668,52953
+All neurology (C10),L1,2006,52975,57462
+All neurology (C10),L1,2007,54554,60417
+All neurology (C10),L1,2008,56873,63985
+All neurology (C10),L1,2009,59411,66998
+All neurology (C10),L1,2010,62461,72165
+All neurology (C10),L1,2011,65838,78025
+All neurology (C10),L1,2012,70507,83592
+All neurology (C10),L1,2013,76101,90098
+All neurology (C10),L1,2014,77436,91560
+All neurology (C10),L1,2015,78128,92579
+All neurology (C10),L1,2016,78291,93198
+All neurology (C10),L1,2017,79799,94690
+All neurology (C10),L1,2018,81783,96303
+All neurology (C10),L1,2019,85560,100690
+All neurology (C10),L1,2020,92182,109790
+All neurology (C10),L1,2021,95631,112555
+All neurology (C10),L1,2022,93415,109564
+All neurology (C10),L1,2023,90439,104842
+All neurology (C10),L1,2024,85823,98315
+All neurology (C10),L1,2025,93115,106877
+All neurology (C10),L4,2000,16049,16077
+All neurology (C10),L4,2001,16434,16523
+All neurology (C10),L4,2002,17084,17258
+All neurology (C10),L4,2003,18252,18594
+All neurology (C10),L4,2004,19319,20018
+All neurology (C10),L4,2005,20787,22553
+All neurology (C10),L4,2006,22177,24486
+All neurology (C10),L4,2007,23022,26194
+All neurology (C10),L4,2008,24852,28832
+All neurology (C10),L4,2009,26960,31183
+All neurology (C10),L4,2010,28964,34460
+All neurology (C10),L4,2011,30716,37516
+All neurology (C10),L4,2012,33041,40386
+All neurology (C10),L4,2013,36150,43939
+All neurology (C10),L4,2014,37158,45150
+All neurology (C10),L4,2015,38533,46853
+All neurology (C10),L4,2016,40333,49061
+All neurology (C10),L4,2017,41795,50392
+All neurology (C10),L4,2018,42985,51375
+All neurology (C10),L4,2019,45235,54094
+All neurology (C10),L4,2020,49669,60406
+All neurology (C10),L4,2021,53418,64242
+All neurology (C10),L4,2022,54827,64957
+All neurology (C10),L4,2023,53171,62163
+All neurology (C10),L4,2024,50901,58955
+All neurology (C10),L4,2025,57763,66763
+All neurology (C10),L5,2000,1994,1996
+All neurology (C10),L5,2001,1880,1882
+All neurology (C10),L5,2002,1990,2003
+All neurology (C10),L5,2003,2267,2325
+All neurology (C10),L5,2004,2576,2685
+All neurology (C10),L5,2005,2894,3108
+All neurology (C10),L5,2006,2610,2872
+All neurology (C10),L5,2007,2543,2888
+All neurology (C10),L5,2008,2630,3064
+All neurology (C10),L5,2009,2625,3019
+All neurology (C10),L5,2010,2571,3100
+All neurology (C10),L5,2011,2960,3589
+All neurology (C10),L5,2012,3075,3873
+All neurology (C10),L5,2013,3559,4286
+All neurology (C10),L5,2014,3443,4167
+All neurology (C10),L5,2015,3204,3861
+All neurology (C10),L5,2016,3138,3825
+All neurology (C10),L5,2017,3280,3933
+All neurology (C10),L5,2018,3098,3639
+All neurology (C10),L5,2019,3235,3828
+All neurology (C10),L5,2020,3116,3740
+All neurology (C10),L5,2021,3181,3801
+All neurology (C10),L5,2022,2988,3557
+All neurology (C10),L5,2023,2855,3306
+All neurology (C10),L5,2024,2871,3415
+All neurology (C10),L5,2025,3564,4137
