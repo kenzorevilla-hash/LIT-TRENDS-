@@ -1,107 +1,107 @@
-heading,mesh_ui,tree_numbers,year_introduced,subspecialty,search_tag,introduced_after_2000
-Central Nervous System Neoplasms,D016543,C04.588.614.250; C10.551.240,1992,Neuro-oncology,majr:noexp,False
-Brain Neoplasms,D001932,C04.588.614.250.195; C10.228.140.211; C10.551.240.250,,Neuro-oncology,majr:noexp,False
-Cerebral Ventricle Neoplasms,D002551,C04.588.614.250.195.205; C10.228.140.211.280; C10.551.240.250.200,,Neuro-oncology,majr,False
-Infratentorial Neoplasms,D015192,C04.588.614.250.195.411; C10.228.140.211.500; C10.551.240.250.400,1989,Neuro-oncology,majr,False
-Neurocytoma,D018306,C04.557.465.625.600.580; C04.557.470.670.580; C04.557.580.625.600.580; C04.588.614.250.195.648; C10.228.140.211.692; C10.551.240.250.550,1994,Neuro-oncology,majr,False
-Pinealoma,D010871,C04.557.465.625.600.657; C04.557.470.670.657; C04.557.580.625.600.657; C04.588.614.250.195.766; C10.228.140.211.788; C10.551.240.250.625,,Neuro-oncology,majr,False
-Supratentorial Neoplasms,D015173,C04.588.614.250.195.885; C10.228.140.211.885; C10.551.240.250.700,1989,Neuro-oncology,majr:noexp,False
-Hypothalamic Neoplasms,D007029,C04.588.614.250.195.885.500; C10.228.140.211.885.500; C10.228.140.617.477; C10.551.240.250.700.500,1981,Neuro-oncology,majr:noexp,False
-Pallister-Hall Syndrome,D054975,C04.445.622; C04.588.614.250.195.885.500.299; C05.660.585.600.374; C10.228.140.211.885.500.299; C10.228.140.617.477.299; C10.551.240.250.700.500.249; C16.131.077.690; C16.131.621.585.600.374,2009,Neuro-oncology,majr,True
-Meningeal Neoplasms,D008577,C04.588.614.250.580; C10.551.240.500,1978,Neuro-oncology,majr,False
-Spinal Cord Neoplasms,D013120,C04.588.614.250.803; C10.228.854.765; C10.551.240.750,,Neuro-oncology,majr,False
-Glioma,D005910,C04.557.465.625.600.380; C04.557.470.670.380; C04.557.580.625.600.380,,Neuro-oncology,majr,False
-Meningioma,D008579,C04.557.580.520; C04.557.645.520; C04.588.614.250.580.500; C10.551.240.500.500,,Neuro-oncology,majr,False
-Craniopharyngioma,D003397,C04.557.465.625.200; C04.557.580.625.200,,Neuro-oncology,majr,False
-Cerebrovascular Disorders,D002561,C10.228.140.300; C14.907.253,,Vascular/Stroke,majr:noexp,False
-Basal Ganglia Cerebrovascular Disease,D020144,C10.228.140.079.127; C10.228.140.300.100; C14.907.253.061,2000,Vascular/Stroke,majr,False
-Brain Ischemia,D002545,C10.228.140.300.150; C14.907.253.092,2000(1979),Vascular/Stroke,majr:noexp,False
-Brain Infarction,D020520,C10.228.140.300.150.477; C10.228.140.300.775.200; C14.907.253.092.477; C14.907.253.855.200; C23.550.513.355.250; C23.550.717.489.250,2000,Vascular/Stroke,majr,False
-"Ischemic Attack, Transient",D002546,C10.228.140.300.150.836; C14.907.253.092.836,2000(1966),Vascular/Stroke,majr,False
-Vertebrobasilar Insufficiency,D014715,C10.228.140.300.150.956; C14.907.253.092.956,1980,Vascular/Stroke,majr,False
-Carotid Artery Diseases,D002340,C10.228.140.300.200; C14.907.253.123,,Vascular/Stroke,majr:noexp,False
-Carotid Artery Thrombosis,D002341,C10.228.140.300.200.355; C14.907.253.123.355; C14.907.253.566.206; C14.907.355.590.213.206,1964,Vascular/Stroke,majr,False
-Carotid Stenosis,D016893,C10.228.140.300.200.360; C14.907.137.230; C14.907.253.123.360,1992,Vascular/Stroke,majr,False
-Carotid Webs,D000099136,C10.228.140.300.200.420; C14.907.137.372.002; C14.907.253.123.359,2026,Vascular/Stroke,majr,True
-Carotid-Cavernous Sinus Fistula,D020216,C10.228.140.232.250; C10.228.140.300.200.480; C10.228.140.300.350.500.350; C10.900.250.300.400; C14.240.850.750.147.500; C14.240.850.984.750.500; C14.907.150.125.500; C14.907.253.123.357; C14.907.253.535.500.350; C14.907.933.555.500; C16.131.240.850.750.125.500; C23.300.575.950.250.500; C26.915.200.200.550,2000,Vascular/Stroke,majr,False
-Moyamoya Disease,D009072,C10.228.140.300.200.600; C10.228.140.300.510.200.737; C14.907.137.615; C14.907.253.123.620; C14.907.253.560.200.737,1991(1978),Vascular/Stroke,majr,False
-Cerebral Small Vessel Diseases,D059345,C10.228.140.300.275; C14.907.253.329,2012,Vascular/Stroke,majr:noexp,True
-CADASIL,D046589,C10.228.140.300.150.477.200.100; C10.228.140.300.275.249; C10.228.140.300.400.203; C10.228.140.300.510.200.175; C10.228.140.300.775.200.200.100; C10.228.140.380.230.124; C14.907.253.092.477.200.100; C14.907.253.329.249; C14.907.253.560.200.175; C14.907.253.855.200.200.100; C16.320.129; C23.550.513.355.250.200.100; C23.550.717.489.250.200.100,2005,Vascular/Stroke,majr,True
-"Cerebral Amyloid Angiopathy, Familial",D028243,C10.228.140.163.100.168; C10.228.140.300.275.311; C10.228.140.300.510.200.200.160; C14.907.253.329.311; C14.907.253.560.200.200.160; C16.320.565.176.160; C16.320.565.189.168; C18.452.132.100.168; C18.452.648.176.160; C18.452.648.189.168; C18.452.845.500.075.160; C18.452.845.500.100.160,2002,Vascular/Stroke,majr,True
-MELAS Syndrome,D017241,C05.651.460.620.520; C10.228.140.163.100.535; C10.228.140.300.275.500; C10.668.491.500.500.500; C14.907.253.329.500; C16.320.565.189.535; C18.452.132.100.535; C18.452.648.189.535; C18.452.660.560.620.520,1993,Vascular/Stroke,majr,False
-"Stroke, Lacunar",D059409,C10.228.140.300.275.800; C10.228.140.300.775.400.750.500; C14.907.253.329.800; C14.907.253.855.400.750.500; C23.550.513.355.250.600; C23.550.717.489.250.600,2012,Vascular/Stroke,majr,True
-"Dementia, Vascular",D015140,C10.228.140.300.400; C10.228.140.300.510.800.500; C10.228.140.380.230; C10.228.140.695.500; C14.907.137.126.372.500; C14.907.253.560.350.500; F03.615.400.350,1989,Vascular/Stroke,majr,False
-Intracranial Arterial Diseases,D020765,C10.228.140.300.510; C14.907.253.560,2000,Vascular/Stroke,majr,False
-Intracranial Arteriovenous Malformations,D002538,C10.228.140.300.520; C10.500.190.500; C14.240.850.750.295; C14.240.850.875.500; C14.907.150.295; C14.907.253.560.400; C16.131.240.850.750.295; C16.131.240.850.875.500; C16.131.666.190.500,2000(1973),Vascular/Stroke,majr,False
-Intracranial Embolism and Thrombosis,D002542,C10.228.140.300.525; C14.907.253.566; C14.907.355.590.213,2000(1963),Vascular/Stroke,majr,False
-Intracranial Hemorrhages,D020300,C10.228.140.300.535; C14.907.253.573; C23.550.414.913,2000,Vascular/Stroke,majr:noexp,False
-Cerebral Hemorrhage,D002543,C10.228.140.300.535.200; C14.907.253.573.200; C23.550.414.913.100,,Vascular/Stroke,majr:noexp,False
-Basal Ganglia Hemorrhage,D020145,C10.228.140.079.127.500; C10.228.140.300.100.200; C10.228.140.300.535.200.150; C14.907.253.061.200; C14.907.253.573.200.150; C23.550.414.913.100.200,2000,Vascular/Stroke,majr,False
-Cerebral Intraventricular Hemorrhage,D000074042,C10.228.140.300.535.200.600; C14.907.253.573.200.600; C23.550.414.913.100.600,2018,Vascular/Stroke,majr,True
-"Intracranial Hemorrhage, Hypertensive",D020299,C10.228.140.300.535.325; C14.907.253.573.350,2000,Vascular/Stroke,majr,False
-Subarachnoid Hemorrhage,D013345,C10.228.140.300.535.800; C14.907.253.573.800; C23.550.414.913.850,,Vascular/Stroke,majr:noexp,False
-Sneddon Syndrome,D018860,C10.228.140.300.750; C14.907.253.774; C17.800.862.775,1996,Vascular/Stroke,majr,False
-Stroke,D020521,C10.228.140.300.775; C14.907.253.855,2008 (2000),Vascular/Stroke,majr,True
-Susac Syndrome,D055955,C09.218.855; C10.228.140.300.787; C10.597.825; C11.768.400.500; C11.966.858; C14.907.137.780.500; C23.888.307.750; C23.888.592.848,2010,Vascular/Stroke,majr,True
-"Vasculitis, Central Nervous System",D020293,C10.114.875; C10.228.140.300.850; C14.907.253.946; C14.907.940.907; C20.111.258.962,2000,Vascular/Stroke,majr:noexp,False
-"AIDS Arteritis, Central Nervous System",D020943,C01.221.250.875.048; C01.221.812.640.400.048; C01.778.640.400.048; C01.925.782.815.616.400.048; C01.925.813.400.048; C10.114.875.175; C10.228.140.300.850.125; C12.100.937.640.400.048; C14.907.253.946.175; C14.907.940.090.170; C14.907.940.907.175; C20.673.480.048,2000,Vascular/Stroke,majr,False
-"Lupus Vasculitis, Central Nervous System",D020945,C01.207.245.550.500; C01.207.570.450; C10.114.875.850; C10.228.140.300.850.750; C10.228.140.430.550.500; C10.228.228.245.550.500; C10.228.228.570.450; C10.586.250.550.500; C10.586.625.500.500; C14.907.253.946.850; C14.907.940.907.850; C17.300.480.750; C20.111.258.962.900; C20.111.590.750,2000,Vascular/Stroke,majr,False
-"Vasospasm, Intracranial",D020301,C10.228.140.300.900; C14.907.253.951,2000,Vascular/Stroke,majr,False
-Dementia,D003704,C10.228.140.380; F03.615.400,1981(1963),Cognitive/Dementia,majr,False
-Movement Disorders,D009069,C10.228.662,1963,Movement Disorders,majr:noexp,False
-Dyskinesias,D020820,C10.228.662.262; C10.597.350; C23.888.592.350,2000,Movement Disorders,majr:noexp,False
-Chorea,D002819,C10.228.662.262.249; C10.597.350.250; C23.888.592.350.250,1963,Movement Disorders,majr,False
-"Dyskinesia, Drug-Induced",D004409,C10.228.662.262.500; C10.597.350.275; C10.720.312; C23.888.592.350.275; C25.100.750; C25.723.705.200,1977,Movement Disorders,majr,False
-Dystonic Disorders,D020821,C10.228.662.300,2000,Movement Disorders,majr,False
-Essential Tremor,D020329,C10.228.662.350,2000,Movement Disorders,majr,False
-Hepatolenticular Degeneration,D006527,C06.552.413; C10.228.140.079.493; C10.228.140.163.100.360; C10.228.662.400; C10.574.500.487; C16.320.400.361; C16.320.565.189.360; C16.320.565.618.403; C18.452.132.100.360; C18.452.648.189.360; C18.452.648.618.403,1964(1963),Movement Disorders,majr,False
-Multiple System Atrophy,D019578,C10.177.575.550; C10.228.140.079.612; C10.228.662.550; C10.574.928.625,1998,Movement Disorders,majr,False
-Pantothenate Kinase-Associated Neurodegeneration,D006211,C10.228.140.079.800; C10.228.140.744.320; C10.228.662.575; C10.574.500.700; C16.320.400.650,2008 (1965),Movement Disorders,majr,True
-Parkinsonian Disorders,D020734,C10.228.140.079.862; C10.228.662.600,2000,Movement Disorders,majr,False
-"Supranuclear Palsy, Progressive",D013494,C10.228.140.079.882; C10.228.662.700; C10.292.562.750.500; C10.574.945.500; C10.597.622.447.690; C11.590.472.500; C23.888.592.636.447.690,1987,Movement Disorders,majr,False
-Tic Disorders,D013981,C10.228.662.825; F03.625.992,1998(1966),Movement Disorders,majr,False
-Neuromuscular Diseases,D009468,C10.668,1971,Neuromuscular,majr:noexp,False
-Locked-In Syndrome,D000080422,C10.597.622.760.500; C10.668.416; C23.888.592.636.786.500,2020(1981),Neuromuscular,majr,True
-Motor Neuron Disease,D016472,C10.574.562; C10.668.467,1992,Neuromuscular,majr,False
-Muscular Diseases,D009135,C05.651; C10.668.491,,Neuromuscular,majr:noexp,False
-"Muscular Disorders, Atrophic",D020966,C05.651.534; C10.668.491.175,2000,Neuromuscular,majr,False
-Mitochondrial Myopathies,D017240,C05.651.460; C10.668.491.500; C18.452.660.560,1993,Neuromuscular,majr,False
-"Myopathies, Structural, Congenital",D020914,C05.651.575; C10.668.491.550,2000,Neuromuscular,majr,False
-Myositis,D009220,C05.651.594; C10.668.491.562,"MYOSITIS, EOSINOPHILIC was heading 1970-1980",Neuromuscular,majr,False
-Myotonic Disorders,D020967,C05.651.662; C10.668.491.606,2000,Neuromuscular,majr,False
-"Paralyses, Familial Periodic",D010245,C05.651.701; C10.668.491.650; C16.320.565.618.711; C18.452.648.618.711,2000(1966),Neuromuscular,majr,False
-Neuromuscular Junction Diseases,D020511,C10.668.758,2000,Neuromuscular,majr,False
-Peripheral Nervous System Diseases,D010523,C10.668.829,1994,Neuromuscular,majr:noexp,False
-Amyloid Neuropathies,D017772,C10.668.829.050; C18.452.845.500.050,1994,Neuromuscular,majr,False
-Brachial Plexus Neuropathies,D020516,C10.668.829.100,2000,Neuromuscular,majr,False
-Diabetic Neuropathies,D003929,C10.668.829.300; C19.246.099.937,,Neuromuscular,majr:noexp,False
-Giant Axonal Neuropathy,D056768,C10.500.300.490; C10.574.500.495.490; C10.668.829.325; C10.668.829.800.300.490; C16.131.666.300.490; C16.320.400.375.490,2010,Neuromuscular,majr,True
-Isaacs Syndrome,D020386,C05.651.392; C10.668.829.425,2000,Neuromuscular,majr,False
-Mononeuropathies,D020422,C10.668.829.500,2000,Neuromuscular,majr:noexp,False
-Femoral Neuropathy,D020428,C10.668.829.500.200,2000,Neuromuscular,majr,False
-Median Neuropathy,D020423,C10.668.829.500.500,2000,Neuromuscular,majr,False
-Peroneal Neuropathies,D020427,C10.668.829.500.600,2000,Neuromuscular,majr,False
-Radial Neuropathy,D020425,C10.668.829.500.650,2000,Neuromuscular,majr,False
-Sciatic Neuropathy,D020426,C10.668.829.500.675,2000,Neuromuscular,majr:noexp,False
-Tibial Neuropathy,D020429,C10.668.829.500.700,2000,Neuromuscular,majr,False
-Ulnar Neuropathies,D020424,C10.668.829.500.850,2000,Neuromuscular,majr,False
-Nerve Compression Syndromes,D009408,C10.668.829.550,1973(1972),Neuromuscular,majr:noexp,False
-Carpal Tunnel Syndrome,D002349,C10.668.829.500.500.200; C10.668.829.550.200; C26.844.150.206,1965(1963),Neuromuscular,majr,False
-Tarsal Tunnel Syndrome,D013641,C10.668.829.500.700.800; C10.668.829.550.800,1972(1964),Neuromuscular,majr,False
-Thoracic Outlet Syndrome,D013901,C10.668.829.550.850; C14.907.863,1983(1963),Neuromuscular,majr,False
-Ulnar Nerve Compression Syndromes,D017769,C10.668.829.500.850.600; C10.668.829.550.925; C26.844.150.957,2000(1994),Neuromuscular,majr,False
-Neuritis,D009443,C10.668.829.650,,Neuromuscular,majr,False
-"Pain Insensitivity, Congenital",D000699,C10.668.829.700; C16.320.775,1996,Neuromuscular,majr,False
-Polyneuropathies,D011115,C10.668.829.800,2000(1966),Neuromuscular,majr:noexp,False
-Alcoholic Neuropathy,D020269,C10.668.829.800.050; C10.720.112.400; C25.723.705.150.400; C25.775.100.087.193.400,2000,Neuromuscular,majr,False
-Hereditary Sensory and Autonomic Neuropathies,D009477,C10.500.250; C10.574.500.493; C10.668.829.800.175; C16.131.666.310; C16.320.400.415,2000(1989),Neuromuscular,majr,False
-Hereditary Sensory and Motor Neuropathy,D015417,C10.500.300; C10.574.500.495; C10.668.829.800.300; C16.131.666.300; C16.320.400.375,2000(1989),Neuromuscular,majr,False
-Paraneoplastic Polyneuropathy,D020364,C04.588.614.550.700; C04.730.856.700; C10.574.781.850; C10.668.829.800.662,2000,Neuromuscular,majr,False
-POEMS Syndrome,D016878,C10.668.829.800.700; C15.378.147.780.750; C16.131.077.703; C20.683.780.750,1992,Neuromuscular,majr,False
-Polyradiculoneuropathy,D011129,C10.114.750; C10.314.750; C10.668.829.800.750; C20.111.258.750,2000(1979),Neuromuscular,majr:noexp,False
-Guillain-Barre Syndrome,D020275,C10.114.750.100; C10.314.750.450; C10.668.829.800.750.300; C20.111.258.750.400; C23.550.291.500.829.313,2000,Neuromuscular,majr,False
-"Polyradiculoneuropathy, Chronic Inflammatory Demyelinating",D020277,C10.114.750.175; C10.314.750.700; C10.668.829.800.750.600; C20.111.258.750.800; C23.550.291.500.813,2000,Neuromuscular,majr,False
-Polyradiculopathy,D011128,C10.668.829.800.750.700,2000(1966),Neuromuscular,majr,False
-Tangier Disease,D013631,C10.668.829.800.875; C16.320.565.398.500.330.750; C18.452.584.500.875.330.750; C18.452.584.563.500.330.750; C18.452.648.398.500.330.750,1991(1978),Neuromuscular,majr,False
-Small Fiber Neuropathy,D000071075,C10.668.829.860,2017,Neuromuscular,majr,True
-Stiff-Person Syndrome,D016750,C10.114.812; C10.228.854.790; C10.668.900; C20.111.258.850,2000(1992),Neuromuscular,majr,False
+Subspecialty,MeSH_Heading,MeSH_UI,Search_Tag,Year_Introduced,Introduced_After_2000,Tree_Numbers
+Neuro-oncology,Central Nervous System Neoplasms,D016543,majr:noexp,1992,False,C04.588.614.250; C10.551.240
+Neuro-oncology,Brain Neoplasms,D001932,majr:noexp,,False,C04.588.614.250.195; C10.228.140.211; C10.551.240.250
+Neuro-oncology,Cerebral Ventricle Neoplasms,D002551,majr,,False,C04.588.614.250.195.205; C10.228.140.211.280; C10.551.240.250.200
+Neuro-oncology,Infratentorial Neoplasms,D015192,majr,1989,False,C04.588.614.250.195.411; C10.228.140.211.500; C10.551.240.250.400
+Neuro-oncology,Neurocytoma,D018306,majr,1994,False,C04.557.465.625.600.580; C04.557.470.670.580; C04.557.580.625.600.580; C04.588.614.250.195.648; C10.228.140.211.692; C10.551.240.250.550
+Neuro-oncology,Pinealoma,D010871,majr,,False,C04.557.465.625.600.657; C04.557.470.670.657; C04.557.580.625.600.657; C04.588.614.250.195.766; C10.228.140.211.788; C10.551.240.250.625
+Neuro-oncology,Supratentorial Neoplasms,D015173,majr:noexp,1989,False,C04.588.614.250.195.885; C10.228.140.211.885; C10.551.240.250.700
+Neuro-oncology,Hypothalamic Neoplasms,D007029,majr:noexp,1981,False,C04.588.614.250.195.885.500; C10.228.140.211.885.500; C10.228.140.617.477; C10.551.240.250.700.500
+Neuro-oncology,Pallister-Hall Syndrome,D054975,majr,2009,True,C04.445.622; C04.588.614.250.195.885.500.299; C05.660.585.600.374; C10.228.140.211.885.500.299; C10.228.140.617.477.299; C10.551.240.250.700.500.249; C16.131.077.690; C16.131.621.585.600.374
+Neuro-oncology,Meningeal Neoplasms,D008577,majr,1978,False,C04.588.614.250.580; C10.551.240.500
+Neuro-oncology,Spinal Cord Neoplasms,D013120,majr,,False,C04.588.614.250.803; C10.228.854.765; C10.551.240.750
+Neuro-oncology,Glioma,D005910,majr,,False,C04.557.465.625.600.380; C04.557.470.670.380; C04.557.580.625.600.380
+Neuro-oncology,Meningioma,D008579,majr,,False,C04.557.580.520; C04.557.645.520; C04.588.614.250.580.500; C10.551.240.500.500
+Neuro-oncology,Craniopharyngioma,D003397,majr,,False,C04.557.465.625.200; C04.557.580.625.200
+Vascular/Stroke,Cerebrovascular Disorders,D002561,majr:noexp,,False,C10.228.140.300; C14.907.253
+Vascular/Stroke,Basal Ganglia Cerebrovascular Disease,D020144,majr,2000,False,C10.228.140.079.127; C10.228.140.300.100; C14.907.253.061
+Vascular/Stroke,Brain Ischemia,D002545,majr:noexp,2000(1979),False,C10.228.140.300.150; C14.907.253.092
+Vascular/Stroke,Brain Infarction,D020520,majr,2000,False,C10.228.140.300.150.477; C10.228.140.300.775.200; C14.907.253.092.477; C14.907.253.855.200; C23.550.513.355.250; C23.550.717.489.250
+Vascular/Stroke,"Ischemic Attack, Transient",D002546,majr,2000(1966),False,C10.228.140.300.150.836; C14.907.253.092.836
+Vascular/Stroke,Vertebrobasilar Insufficiency,D014715,majr,1980,False,C10.228.140.300.150.956; C14.907.253.092.956
+Vascular/Stroke,Carotid Artery Diseases,D002340,majr:noexp,,False,C10.228.140.300.200; C14.907.253.123
+Vascular/Stroke,Carotid Artery Thrombosis,D002341,majr,1964,False,C10.228.140.300.200.355; C14.907.253.123.355; C14.907.253.566.206; C14.907.355.590.213.206
+Vascular/Stroke,Carotid Stenosis,D016893,majr,1992,False,C10.228.140.300.200.360; C14.907.137.230; C14.907.253.123.360
+Vascular/Stroke,Carotid Webs,D000099136,majr,2026,True,C10.228.140.300.200.420; C14.907.137.372.002; C14.907.253.123.359
+Vascular/Stroke,Carotid-Cavernous Sinus Fistula,D020216,majr,2000,False,C10.228.140.232.250; C10.228.140.300.200.480; C10.228.140.300.350.500.350; C10.900.250.300.400; C14.240.850.750.147.500; C14.240.850.984.750.500; C14.907.150.125.500; C14.907.253.123.357; C14.907.253.535.500.350; C14.907.933.555.500; C16.131.240.850.750.125.500; C23.300.575.950.250.500; C26.915.200.200.550
+Vascular/Stroke,Moyamoya Disease,D009072,majr,1991(1978),False,C10.228.140.300.200.600; C10.228.140.300.510.200.737; C14.907.137.615; C14.907.253.123.620; C14.907.253.560.200.737
+Vascular/Stroke,Cerebral Small Vessel Diseases,D059345,majr:noexp,2012,True,C10.228.140.300.275; C14.907.253.329
+Vascular/Stroke,CADASIL,D046589,majr,2005,True,C10.228.140.300.150.477.200.100; C10.228.140.300.275.249; C10.228.140.300.400.203; C10.228.140.300.510.200.175; C10.228.140.300.775.200.200.100; C10.228.140.380.230.124; C14.907.253.092.477.200.100; C14.907.253.329.249; C14.907.253.560.200.175; C14.907.253.855.200.200.100; C16.320.129; C23.550.513.355.250.200.100; C23.550.717.489.250.200.100
+Vascular/Stroke,"Cerebral Amyloid Angiopathy, Familial",D028243,majr,2002,True,C10.228.140.163.100.168; C10.228.140.300.275.311; C10.228.140.300.510.200.200.160; C14.907.253.329.311; C14.907.253.560.200.200.160; C16.320.565.176.160; C16.320.565.189.168; C18.452.132.100.168; C18.452.648.176.160; C18.452.648.189.168; C18.452.845.500.075.160; C18.452.845.500.100.160
+Vascular/Stroke,MELAS Syndrome,D017241,majr,1993,False,C05.651.460.620.520; C10.228.140.163.100.535; C10.228.140.300.275.500; C10.668.491.500.500.500; C14.907.253.329.500; C16.320.565.189.535; C18.452.132.100.535; C18.452.648.189.535; C18.452.660.560.620.520
+Vascular/Stroke,"Stroke, Lacunar",D059409,majr,2012,True,C10.228.140.300.275.800; C10.228.140.300.775.400.750.500; C14.907.253.329.800; C14.907.253.855.400.750.500; C23.550.513.355.250.600; C23.550.717.489.250.600
+Vascular/Stroke,"Dementia, Vascular",D015140,majr,1989,False,C10.228.140.300.400; C10.228.140.300.510.800.500; C10.228.140.380.230; C10.228.140.695.500; C14.907.137.126.372.500; C14.907.253.560.350.500; F03.615.400.350
+Vascular/Stroke,Intracranial Arterial Diseases,D020765,majr,2000,False,C10.228.140.300.510; C14.907.253.560
+Vascular/Stroke,Intracranial Arteriovenous Malformations,D002538,majr,2000(1973),False,C10.228.140.300.520; C10.500.190.500; C14.240.850.750.295; C14.240.850.875.500; C14.907.150.295; C14.907.253.560.400; C16.131.240.850.750.295; C16.131.240.850.875.500; C16.131.666.190.500
+Vascular/Stroke,Intracranial Embolism and Thrombosis,D002542,majr,2000(1963),False,C10.228.140.300.525; C14.907.253.566; C14.907.355.590.213
+Vascular/Stroke,Intracranial Hemorrhages,D020300,majr:noexp,2000,False,C10.228.140.300.535; C14.907.253.573; C23.550.414.913
+Vascular/Stroke,Cerebral Hemorrhage,D002543,majr:noexp,,False,C10.228.140.300.535.200; C14.907.253.573.200; C23.550.414.913.100
+Vascular/Stroke,Basal Ganglia Hemorrhage,D020145,majr,2000,False,C10.228.140.079.127.500; C10.228.140.300.100.200; C10.228.140.300.535.200.150; C14.907.253.061.200; C14.907.253.573.200.150; C23.550.414.913.100.200
+Vascular/Stroke,Cerebral Intraventricular Hemorrhage,D000074042,majr,2018,True,C10.228.140.300.535.200.600; C14.907.253.573.200.600; C23.550.414.913.100.600
+Vascular/Stroke,"Intracranial Hemorrhage, Hypertensive",D020299,majr,2000,False,C10.228.140.300.535.325; C14.907.253.573.350
+Vascular/Stroke,Subarachnoid Hemorrhage,D013345,majr:noexp,,False,C10.228.140.300.535.800; C14.907.253.573.800; C23.550.414.913.850
+Vascular/Stroke,Sneddon Syndrome,D018860,majr,1996,False,C10.228.140.300.750; C14.907.253.774; C17.800.862.775
+Vascular/Stroke,Stroke,D020521,majr,2008 (2000),True,C10.228.140.300.775; C14.907.253.855
+Vascular/Stroke,Susac Syndrome,D055955,majr,2010,True,C09.218.855; C10.228.140.300.787; C10.597.825; C11.768.400.500; C11.966.858; C14.907.137.780.500; C23.888.307.750; C23.888.592.848
+Vascular/Stroke,"Vasculitis, Central Nervous System",D020293,majr:noexp,2000,False,C10.114.875; C10.228.140.300.850; C14.907.253.946; C14.907.940.907; C20.111.258.962
+Vascular/Stroke,"AIDS Arteritis, Central Nervous System",D020943,majr,2000,False,C01.221.250.875.048; C01.221.812.640.400.048; C01.778.640.400.048; C01.925.782.815.616.400.048; C01.925.813.400.048; C10.114.875.175; C10.228.140.300.850.125; C12.100.937.640.400.048; C14.907.253.946.175; C14.907.940.090.170; C14.907.940.907.175; C20.673.480.048
+Vascular/Stroke,"Lupus Vasculitis, Central Nervous System",D020945,majr,2000,False,C01.207.245.550.500; C01.207.570.450; C10.114.875.850; C10.228.140.300.850.750; C10.228.140.430.550.500; C10.228.228.245.550.500; C10.228.228.570.450; C10.586.250.550.500; C10.586.625.500.500; C14.907.253.946.850; C14.907.940.907.850; C17.300.480.750; C20.111.258.962.900; C20.111.590.750
+Vascular/Stroke,"Vasospasm, Intracranial",D020301,majr,2000,False,C10.228.140.300.900; C14.907.253.951
+Cognitive/Dementia,Dementia,D003704,majr,1981(1963),False,C10.228.140.380; F03.615.400
+Movement Disorders,Movement Disorders,D009069,majr:noexp,1963,False,C10.228.662
+Movement Disorders,Dyskinesias,D020820,majr:noexp,2000,False,C10.228.662.262; C10.597.350; C23.888.592.350
+Movement Disorders,Chorea,D002819,majr,1963,False,C10.228.662.262.249; C10.597.350.250; C23.888.592.350.250
+Movement Disorders,"Dyskinesia, Drug-Induced",D004409,majr,1977,False,C10.228.662.262.500; C10.597.350.275; C10.720.312; C23.888.592.350.275; C25.100.750; C25.723.705.200
+Movement Disorders,Dystonic Disorders,D020821,majr,2000,False,C10.228.662.300
+Movement Disorders,Essential Tremor,D020329,majr,2000,False,C10.228.662.350
+Movement Disorders,Hepatolenticular Degeneration,D006527,majr,1964(1963),False,C06.552.413; C10.228.140.079.493; C10.228.140.163.100.360; C10.228.662.400; C10.574.500.487; C16.320.400.361; C16.320.565.189.360; C16.320.565.618.403; C18.452.132.100.360; C18.452.648.189.360; C18.452.648.618.403
+Movement Disorders,Multiple System Atrophy,D019578,majr,1998,False,C10.177.575.550; C10.228.140.079.612; C10.228.662.550; C10.574.928.625
+Movement Disorders,Pantothenate Kinase-Associated Neurodegeneration,D006211,majr,2008 (1965),True,C10.228.140.079.800; C10.228.140.744.320; C10.228.662.575; C10.574.500.700; C16.320.400.650
+Movement Disorders,Parkinsonian Disorders,D020734,majr,2000,False,C10.228.140.079.862; C10.228.662.600
+Movement Disorders,"Supranuclear Palsy, Progressive",D013494,majr,1987,False,C10.228.140.079.882; C10.228.662.700; C10.292.562.750.500; C10.574.945.500; C10.597.622.447.690; C11.590.472.500; C23.888.592.636.447.690
+Movement Disorders,Tic Disorders,D013981,majr,1998(1966),False,C10.228.662.825; F03.625.992
+Neuromuscular,Neuromuscular Diseases,D009468,majr:noexp,1971,False,C10.668
+Neuromuscular,Locked-In Syndrome,D000080422,majr,2020(1981),True,C10.597.622.760.500; C10.668.416; C23.888.592.636.786.500
+Neuromuscular,Motor Neuron Disease,D016472,majr,1992,False,C10.574.562; C10.668.467
+Neuromuscular,Muscular Diseases,D009135,majr:noexp,,False,C05.651; C10.668.491
+Neuromuscular,"Muscular Disorders, Atrophic",D020966,majr,2000,False,C05.651.534; C10.668.491.175
+Neuromuscular,Mitochondrial Myopathies,D017240,majr,1993,False,C05.651.460; C10.668.491.500; C18.452.660.560
+Neuromuscular,"Myopathies, Structural, Congenital",D020914,majr,2000,False,C05.651.575; C10.668.491.550
+Neuromuscular,Myositis,D009220,majr,"MYOSITIS, EOSINOPHILIC was heading 1970-1980",False,C05.651.594; C10.668.491.562
+Neuromuscular,Myotonic Disorders,D020967,majr,2000,False,C05.651.662; C10.668.491.606
+Neuromuscular,"Paralyses, Familial Periodic",D010245,majr,2000(1966),False,C05.651.701; C10.668.491.650; C16.320.565.618.711; C18.452.648.618.711
+Neuromuscular,Neuromuscular Junction Diseases,D020511,majr,2000,False,C10.668.758
+Neuromuscular,Peripheral Nervous System Diseases,D010523,majr:noexp,1994,False,C10.668.829
+Neuromuscular,Amyloid Neuropathies,D017772,majr,1994,False,C10.668.829.050; C18.452.845.500.050
+Neuromuscular,Brachial Plexus Neuropathies,D020516,majr,2000,False,C10.668.829.100
+Neuromuscular,Diabetic Neuropathies,D003929,majr:noexp,,False,C10.668.829.300; C19.246.099.937
+Neuromuscular,Giant Axonal Neuropathy,D056768,majr,2010,True,C10.500.300.490; C10.574.500.495.490; C10.668.829.325; C10.668.829.800.300.490; C16.131.666.300.490; C16.320.400.375.490
+Neuromuscular,Isaacs Syndrome,D020386,majr,2000,False,C05.651.392; C10.668.829.425
+Neuromuscular,Mononeuropathies,D020422,majr:noexp,2000,False,C10.668.829.500
+Neuromuscular,Femoral Neuropathy,D020428,majr,2000,False,C10.668.829.500.200
+Neuromuscular,Median Neuropathy,D020423,majr,2000,False,C10.668.829.500.500
+Neuromuscular,Peroneal Neuropathies,D020427,majr,2000,False,C10.668.829.500.600
+Neuromuscular,Radial Neuropathy,D020425,majr,2000,False,C10.668.829.500.650
+Neuromuscular,Sciatic Neuropathy,D020426,majr:noexp,2000,False,C10.668.829.500.675
+Neuromuscular,Tibial Neuropathy,D020429,majr,2000,False,C10.668.829.500.700
+Neuromuscular,Ulnar Neuropathies,D020424,majr,2000,False,C10.668.829.500.850
+Neuromuscular,Nerve Compression Syndromes,D009408,majr:noexp,1973(1972),False,C10.668.829.550
+Neuromuscular,Carpal Tunnel Syndrome,D002349,majr,1965(1963),False,C10.668.829.500.500.200; C10.668.829.550.200; C26.844.150.206
+Neuromuscular,Tarsal Tunnel Syndrome,D013641,majr,1972(1964),False,C10.668.829.500.700.800; C10.668.829.550.800
+Neuromuscular,Thoracic Outlet Syndrome,D013901,majr,1983(1963),False,C10.668.829.550.850; C14.907.863
+Neuromuscular,Ulnar Nerve Compression Syndromes,D017769,majr,2000(1994),False,C10.668.829.500.850.600; C10.668.829.550.925; C26.844.150.957
+Neuromuscular,Neuritis,D009443,majr,,False,C10.668.829.650
+Neuromuscular,"Pain Insensitivity, Congenital",D000699,majr,1996,False,C10.668.829.700; C16.320.775
+Neuromuscular,Polyneuropathies,D011115,majr:noexp,2000(1966),False,C10.668.829.800
+Neuromuscular,Alcoholic Neuropathy,D020269,majr,2000,False,C10.668.829.800.050; C10.720.112.400; C25.723.705.150.400; C25.775.100.087.193.400
+Neuromuscular,Hereditary Sensory and Autonomic Neuropathies,D009477,majr,2000(1989),False,C10.500.250; C10.574.500.493; C10.668.829.800.175; C16.131.666.310; C16.320.400.415
+Neuromuscular,Hereditary Sensory and Motor Neuropathy,D015417,majr,2000(1989),False,C10.500.300; C10.574.500.495; C10.668.829.800.300; C16.131.666.300; C16.320.400.375
+Neuromuscular,Paraneoplastic Polyneuropathy,D020364,majr,2000,False,C04.588.614.550.700; C04.730.856.700; C10.574.781.850; C10.668.829.800.662
+Neuromuscular,POEMS Syndrome,D016878,majr,1992,False,C10.668.829.800.700; C15.378.147.780.750; C16.131.077.703; C20.683.780.750
+Neuromuscular,Polyradiculoneuropathy,D011129,majr:noexp,2000(1979),False,C10.114.750; C10.314.750; C10.668.829.800.750; C20.111.258.750
+Neuromuscular,Guillain-Barre Syndrome,D020275,majr,2000,False,C10.114.750.100; C10.314.750.450; C10.668.829.800.750.300; C20.111.258.750.400; C23.550.291.500.829.313
+Neuromuscular,"Polyradiculoneuropathy, Chronic Inflammatory Demyelinating",D020277,majr,2000,False,C10.114.750.175; C10.314.750.700; C10.668.829.800.750.600; C20.111.258.750.800; C23.550.291.500.813
+Neuromuscular,Polyradiculopathy,D011128,majr,2000(1966),False,C10.668.829.800.750.700
+Neuromuscular,Tangier Disease,D013631,majr,1991(1978),False,C10.668.829.800.875; C16.320.565.398.500.330.750; C18.452.584.500.875.330.750; C18.452.584.563.500.330.750; C18.452.648.398.500.330.750
+Neuromuscular,Small Fiber Neuropathy,D000071075,majr,2017,True,C10.668.829.860
+Neuromuscular,Stiff-Person Syndrome,D016750,majr,2000(1992),False,C10.114.812; C10.228.854.790; C10.668.900; C20.111.258.850

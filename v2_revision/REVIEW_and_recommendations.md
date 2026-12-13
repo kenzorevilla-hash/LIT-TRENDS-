@@ -102,7 +102,7 @@ Pick the headline outcome with your mentor **before** finalising, state it as th
 
 **Is a flow diagram effective for this objective?** Yes, as long as it shows how the analytic sample was derived
 *for this question*: from "everything tagged with the disease" down to "clinical-trial publications in which the disease is
-a central topic". The v2 notebook draws this from computed numbers (Section 4a, `v2_outputs/flow_diagram.png`):
+a central topic". The v2 notebook draws this from computed numbers (PRISMA Flow Diagram section, `v2_outputs/flow_diagram.png`):
 
 | Flow box | Filter | Neuro-oncology | removed | Union of top 5 (unique records) | removed  |
 |---|---|---|---:|---|---|

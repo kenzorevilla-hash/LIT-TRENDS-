@@ -1,4 +1,4 @@
-subspecialty,gold_PMIDs_MEDLINE,"concept_recall_% (L1, major topic)","concept_recall_% (L0, any heading)",L1 recall_% 2000-2012,L1 recall_% 2013-2025,gold_typed_Clinical_Trial,pipeline_recall_% (L5)
+Subspecialty,Gold_PMIDs_MEDLINE,"Concept_Recall_% (L1, major topic)","Concept_Recall_% (L0, any heading)",L1_Recall_% 2000-2012,L1_Recall_% 2013-2025,Gold_Typed_Clinical_Trial,Pipeline_Recall_% (L5)
 Neuro-oncology,1733,73.22562031159839,74.89901904212348,75.36842105263158,72.41653418124007,1059,78.65911237016053
 Vascular/Stroke,6225,60.096385542168676,68.97991967871486,47.57433489827856,63.331311906205784,3625,61.04827586206896
 Cognitive/Dementia,2518,57.585385226370136,59.84908657664813,56.310679611650485,57.83475783475784,1401,59.81441827266239

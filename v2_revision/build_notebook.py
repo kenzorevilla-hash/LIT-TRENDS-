@@ -26,7 +26,7 @@ def terms_block():
         lines.append("    ],")
     lines.append("}")
     lines.append("")
-    lines.append("# Definitions used ONLY to rank subspecialties (Section 2b); built with the same audited-tree method")
+    lines.append("# Definitions used ONLY to rank subspecialties (Subspecialty Selection); built with the same audited-tree method")
     lines.append("RANKING_ONLY_TERMS = {")
     for name, terms in TERMS.items():
         if name not in TOP5_KEYS:
@@ -51,6 +51,7 @@ nb = nbformat.v4.new_notebook()
 nb.cells = cells
 nb.metadata["kernelspec"] = {"name": "python3", "display_name": "Python 3", "language": "python"}
 nb.metadata["language_info"] = {"name": "python"}
+nb.metadata["colab"] = {"provenance": []}
 out = HERE / "AAN_NeuroOnc_Translation_v2.ipynb"
 nbformat.write(nb, out)
 print("wrote", out, len(cells), "cells")

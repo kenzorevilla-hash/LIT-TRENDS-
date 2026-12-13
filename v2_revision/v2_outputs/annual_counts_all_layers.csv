@@ -1,4 +1,4 @@
-subspecialty,layer,year,n,count_pdat_v1_method
+Subspecialty,Layer,Year,Count,Count_pdat_v1_method
 Neuro-oncology,L0,2000,3434,3436
 Neuro-oncology,L0,2001,3496,3526
 Neuro-oncology,L0,2002,3359,3404

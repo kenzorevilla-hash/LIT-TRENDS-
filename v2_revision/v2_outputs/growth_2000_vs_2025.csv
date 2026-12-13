@@ -1,0 +1,7 @@
+Subspecialty,Primary_Research_2000,Primary_Research_2025,Research_Fold_Change,Trials_2000,Trials_2025,Trials_Fold_Change,Share_of_Neurology_2000 (%),Share_of_Neurology_2025 (%),Share_of_Neurology_Trials_2000 (%),Share_of_Neurology_Trials_2025 (%),Trials_per_100_Primary_2000,Trials_per_100_Primary_2025
+Neuro-oncology,1231.0,5465.0,4.439,128.0,156.0,1.219,7.67,9.461,6.419,4.377,10.398,2.855
+Vascular/Stroke,1975.0,9061.0,4.588,285.0,673.0,2.361,12.306,15.687,14.293,18.883,14.43,7.427
+Cognitive/Dementia,1652.0,7283.0,4.409,175.0,307.0,1.754,10.293,12.608,8.776,8.614,10.593,4.215
+Movement Disorders,994.0,3594.0,3.616,155.0,217.0,1.4,6.194,6.222,7.773,6.089,15.594,6.038
+Neuromuscular,1307.0,3840.0,2.938,154.0,274.0,1.779,8.144,6.648,7.723,7.688,11.783,7.135
+All neurology,16049.0,57763.0,3.599,1994.0,3564.0,1.787,100.0,100.0,100.0,100.0,12.424,6.17

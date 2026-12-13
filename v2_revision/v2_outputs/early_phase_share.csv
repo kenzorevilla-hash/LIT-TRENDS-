@@ -1,4 +1,4 @@
-subspecialty,period,early_phase_n,phase_labelled_n,early_phase_%,CI_low,CI_high
+Subspecialty,Period,Early_Phase_n,Phase_Labelled_n,Early_Phase_%,CI_low,CI_high
 Neuro-oncology,2000–2025,797,2349,33.92933163048106,32.04226329109967,35.868876782978006
 Neuro-oncology,2000–2012,321,984,32.6219512195122,29.765144324860433,35.61391554894899
 Neuro-oncology,2013–2025,476,1365,34.87179487179487,32.38928933757644,37.43921071707458

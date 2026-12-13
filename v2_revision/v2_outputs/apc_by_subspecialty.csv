@@ -1,4 +1,4 @@
-subspecialty,metric,APC_%,CI_low,CI_high,p,alpha
+Subspecialty,Metric,APC_%,CI_low,CI_high,p,alpha
 Neuro-oncology,Relative growth (share of neurology trials),-1.3665828172963135,-2.1029394693221404,-0.6246874788580214,0.0003194798168618254,0.0026170919004880043
 Neuro-oncology,Translational intensity (trials per primary article),-5.956002443572473,-7.214882008489909,-4.680042793041395,4.227327413857139e-19,0.015623195792406824
 Neuro-oncology,Research output growth (share of neurology primary research),1.034274005240965,0.7621093080480312,1.3071738361355223,7.632402403636053e-14,0.0019639181155908744

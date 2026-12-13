@@ -1,81 +1,153 @@
 # %% [markdown]
-# # Neuro-Oncology vs. Major Neurology Subspecialties: Clinical-Trial Publication Output in MEDLINE, 2000–2025 (v2)
+# This script uses Graphviz's orthogonal splines and hidden "point" nodes to recreate the classic 90-degree branching arrows of a standard PRISMA flow diagram. It is designed to run directly in a Google Colab cell and will render the diagram inline.
 #
-# **What changed from v1.** See `REVIEW_and_recommendations.md` in this folder for the full rationale.
-#
-# 1. **Unit of analysis is now explicit and layered.** v1 counted every PubMed record that carried a
-#    subspecialty heading anywhere (basic science, case reports, reviews, letters, non-English, etc.),
-#    which is why neuro-oncology was 4,000–13,500 per year. v2 reports a funnel (L0 → L5) and uses
-#    **L5 = English-language, human, primary clinical-trial publications in which the subspecialty is a
-#    MeSH *Major Topic*** as the primary outcome (neuro-oncology ≈ 140–230 per year).
-# 2. **Top 5 subspecialties only**, chosen by a stated rule: the five largest by cumulative 2000–2025
-#    primary-research output (L4) under the corrected definitions: Vascular/Stroke, Cognitive/Dementia,
-#    Neuro-oncology, Neuromuscular, Movement Disorders.
-# 3. **Every search string is MeSH-only, Major Topic, built from an audited MeSH tree** with an explicit
-#    exclusion registry (e.g., fibromyalgia, diabetic foot, pituitary adenoma, Fabry disease). No free-text
-#    terms are used for any subspecialty, so all five are retrieved the same way.
-# 4. **Every query is machine-checked.** PubMed silently drops unknown terms; v1's Neurocritical Care and
-#    Neuroimmunology strings contained non-existent MeSH terms. v2 stops with an error instead.
-# 5. **Each record is counted in exactly one year** (print/issue year). v1's `datetype="pdat"` counted
-#    ~11% of records (~17% of trial records) in two consecutive years.
-# 6. **Denominators are built with the same filters** (all-neurology and all-MEDLINE at the same layer), so
-#    NLM indexing changes (automated indexing from April 2022; MTIX in 2024) cancel out of shares and ratios.
-# 7. **Phase is assigned per record** (publication type → title → abstract) into mutually exclusive
-#    categories, instead of overlapping keyword counts that also matched reviews.
-# 8. **Statistics replaced**: negative-binomial models with an estimated dispersion and an offset, robust
-#    standard errors, annual percent change (APC) with 95% CIs, joinpoint selection by BIC with a minimum
-#    segment length, and sensitivity analyses. No placeholder numbers anywhere; the PRISMA-style flow is drawn from computed counts.
-#
-# **How to run (Google Colab or local Jupyter):** set `NCBI_EMAIL` (required by NCBI) and optionally
-# `NCBI_API_KEY` (raises the limit from 3 to 10 requests/s). A cold run makes ~4,000 E-utilities requests
-# (~30–40 min without a key). Every request is cached in `.pubmed_cache/`, so re-runs are fast and reproducible.
+# The `counts` dictionary is filled automatically from the PubMed pipeline below, so every box is a computed number. The diagram is drawn in the **PRISMA Flow Diagram** section, right after the data extraction.
 
 # %%
-import importlib, subprocess, sys
-for pkg, mod in [("statsmodels", "statsmodels"), ("seaborn", "seaborn"), ("openpyxl", "openpyxl"),
-                 ("graphviz", "graphviz"), ("requests", "requests"), ("scipy", "scipy")]:
-    try:
-        importlib.import_module(mod)
-    except ImportError:
-        subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", pkg])
+import graphviz
+from IPython.display import display
+
+
+def generate_prisma_flow(counts):
+    # Initialize the directed graph with orthogonal lines for a clean, structural look
+    dot = graphviz.Digraph(name="PRISMA_Bibliometric", format="png")
+    dot.attr(rankdir='TB', splines='ortho', nodesep='0.4', ranksep='0.35')
+
+    # Global node settings (professional PRISMA styling)
+    dot.attr('node', shape='box', style='filled', fillcolor='#f8f9fa',
+             fontname='Arial', fontsize='11', margin='0.2,0.1')
+    dot.attr('edge', fontname='Arial', fontsize='10')
+
+    # One screening step: a hidden point node creates the 90-degree exclusion branch
+    def screening_step(prev, step, kept_label, excl_label, kept_color='#f8f9fa', excl_color='#ffebee'):
+        dot.node(f'p_{step}', shape='point', width='0', height='0')
+        dot.node(f'x_{step}', excl_label, fillcolor=excl_color)
+        dot.node(step, kept_label, fillcolor=kept_color)
+        dot.edge(prev, f'p_{step}', dir='none')
+        dot.edge(f'p_{step}', step)
+        dot.edge(f'p_{step}', f'x_{step}')
+        with dot.subgraph() as s:
+            s.attr(rank='same')
+            s.node(f'p_{step}')
+            s.node(f'x_{step}')
+
+    # ==========================================
+    # 1. IDENTIFICATION PHASE
+    # ==========================================
+    dot.node('ident',
+             f"Identification\n"
+             f"MEDLINE records, {counts['years']}, with any MeSH heading\n"
+             f"from the 5 subspecialty branches (n = {counts['identified']})")
+
+    # ==========================================
+    # 2. SCREENING: MeSH MAJOR TOPIC
+    # ==========================================
+    screening_step('ident', 'major',
+                   f"Records remaining (n = {counts['after_major']})",
+                   f"Excluded: Heading not a MeSH Major Topic\n(n = {counts['excl_major']})")
+
+    # ==========================================
+    # 3. SCREENING: HUMAN RESEARCH
+    # ==========================================
+    screening_step('major', 'humans',
+                   f"Records remaining (n = {counts['after_humans']})",
+                   f"Excluded: Not human research\n(n = {counts['excl_humans']})")
+
+    # ==========================================
+    # 4. SCREENING: PUBLICATION TYPE
+    # ==========================================
+    screening_step('humans', 'pubtype',
+                   f"Records remaining (n = {counts['after_pubtype']})",
+                   f"Excluded: Non-primary publication type\n"
+                   f"(review, case report, letter, comment, editorial,\n"
+                   f"guideline, protocol, erratum, retracted, other)\n"
+                   f"(n = {counts['excl_pubtype']})")
+
+    # ==========================================
+    # 5. SCREENING: LANGUAGE
+    # ==========================================
+    screening_step('pubtype', 'english',
+                   f"Records remaining (n = {counts['after_english']})",
+                   f"Excluded: Not English\n(n = {counts['excl_english']})")
+
+    # ==========================================
+    # 6. INCLUDED PHASE
+    # ==========================================
+    screening_step('english', 'included',
+                   "Included: clinical-trial publications\n"
+                   f"(unique n = {counts['final_trials']})\n"
+                   + "\n".join(f"• {name}: {n}" for name, n in counts['per_subspecialty'].items())
+                   + "\n(categories overlap; see overlap matrix)",
+                   f"Primary research, not a clinical trial\n(kept as denominator, n = {counts['not_trial']})",
+                   kept_color='#e8f5e9', excl_color='#fff8e1')
+
+    # ==========================================
+    # 7. VALIDATION (precision estimate, not an exclusion step)
+    # ==========================================
+    dot.node('validation', counts['validation'], fillcolor='#e3f2fd')
+    dot.edge('included', 'validation', style='dashed')
+
+    return dot
 
 # %%
-import os, re, json, time, sqlite3, hashlib, datetime as dt
+!pip install -q --root-user-action=ignore statsmodels seaborn openpyxl graphviz requests scipy patsy
+
+# %%
+import os, re, sys, json, time, sqlite3, hashlib
+import datetime as dt
 import xml.etree.ElementTree as ET
+from itertools import combinations
+
 import numpy as np
 import pandas as pd
 import requests
+import patsy
+import scipy
+import matplotlib
 import matplotlib.pyplot as plt
 import seaborn as sns
+import statsmodels
 import statsmodels.api as sm
-import statsmodels.formula.api as smf
 from statsmodels.stats.multitest import multipletests
 from statsmodels.stats.proportion import proportion_confint
 from IPython.display import display
 
-NCBI_EMAIL = os.environ.get("NCBI_EMAIL", "")      # REQUIRED by NCBI usage policy: put your email here
-NCBI_API_KEY = os.environ.get("NCBI_API_KEY", "")  # optional
+# Rationale for every change from v1: REVIEW_and_recommendations.md (same folder)
+
+# NCBI requires an email address. Replace "" with your actual email (or set the NCBI_EMAIL environment variable).
+NCBI_EMAIL = os.environ.get("NCBI_EMAIL", "")
+# Optional: an NCBI API key raises the limit from 3 to 10 requests per second
+NCBI_API_KEY = os.environ.get("NCBI_API_KEY", "")
+
+# Study window, output folder and extraction date
 STUDY_START, STUDY_END = 2000, 2025
 YEARS = list(range(STUDY_START, STUDY_END + 1))
 OUT = "v2_outputs"
 os.makedirs(OUT, exist_ok=True)
 os.makedirs(".pubmed_cache", exist_ok=True)
 EXTRACTION_DATE = dt.date.today().isoformat()
-pd.set_option("display.width", 200)
-print("Extraction date:", EXTRACTION_DATE)
-import matplotlib, scipy, statsmodels
-print("python", sys.version.split()[0], "| numpy", np.__version__, "| pandas", pd.__version__, "| statsmodels", statsmodels.__version__,
-      "| scipy", scipy.__version__, "| matplotlib", matplotlib.__version__, "| seaborn", sns.__version__)
 
-# %% [markdown]
-# ## 1. PubMed client
-# * Caches every request (SQLite) so the dataset can be frozen and re-analysed.
-# * Retries with exponential backoff and **raises** on failure. v1 returned `0` on any error, so a
-#   network hiccup became a real-looking zero in the data.
-# * `check()` refuses any query in which PubMed ignored a term (`quotedphrasesnotfound`, `phrasesignored`)
-#   or reported an error. This is the check that would have caught the v1 Neurocritical Care bug.
+# Figure style used throughout (neuro-oncology is highlighted in red)
+sns.set_theme(style="whitegrid")
+PALETTE = {"Neuro-oncology": "#b71c1c", "Vascular/Stroke": "#1f77b4", "Cognitive/Dementia": "#2ca02c",
+           "Movement Disorders": "#9467bd", "Neuromuscular": "#ff7f0e"}
+pd.set_option("display.width", 200)
+
+print("Extraction date:", EXTRACTION_DATE)
+print("python", sys.version.split()[0], "| numpy", np.__version__, "| pandas", pd.__version__,
+      "| statsmodels", statsmodels.__version__, "| scipy", scipy.__version__,
+      "| matplotlib", matplotlib.__version__, "| seaborn", sns.__version__)
 
 # %%
+# ==========================================
+# PubMed E-utilities client
+# ==========================================
+# - Caches every request (SQLite) so the dataset can be frozen and re-analysed; re-runs are fast
+# - Retries with exponential backoff and RAISES on failure (v1 returned 0, so a network error looked like real data)
+# - check() stops the notebook if PubMed ignores any term in a query (this would have caught the v1 Neurocritical Care bug)
+# A cold run makes about 4,000 requests (30-40 minutes without an API key)
+
+
 class QueryError(RuntimeError):
     pass
 
@@ -85,7 +157,7 @@ class PubMed:
 
     def __init__(self, email="", api_key="", cache_path=".pubmed_cache/pubmed_v2.sqlite"):
         self.email, self.api_key = email, api_key
-        self.delay = 0.11 if api_key else 0.36
+        self.delay = 0.11 if api_key else 0.36  # respect NCBI rate limits
         self._last = 0.0
         self.db = sqlite3.connect(cache_path)
         self.db.execute("create table if not exists c (k text primary key, v text)")
@@ -124,7 +196,7 @@ class PubMed:
                 return out
             except QueryError:
                 raise
-            except Exception as e:  # network / 429 / 5xx -> back off and retry
+            except Exception as e:  # network / 429 / 5xx: back off and retry
                 err = e
                 time.sleep(2 ** attempt)
         raise RuntimeError(f"E-utilities request failed after retries: {err}")
@@ -153,15 +225,14 @@ class PubMed:
         return int(self.esearch(term, mindate=start, maxdate=end)["count"])
 
     def count_unique_year(self, term, year):
-        """Each record counted once. [dp] matches both the electronic and the print date, so a record
-        e-published in Dec Y and printed in Y+1 matches both years; it is assigned to the later
-        (print/issue) year by subtracting records that also match Y+1."""
+        # [dp] matches both the electronic and the print date, so a record e-published in December and
+        # printed in January matches both years; it is counted once, in the print (issue) year
         a = self.count(f"({term}) AND {year}[dp]")
         b = self.count(f"({term}) AND {year}[dp] AND {year + 1}[dp]")
         return a - b
 
     def pmids(self, term, year):
-        """All PMIDs for one [dp] year (PubMed caps esearch at 9,999 ids per query)."""
+        # All PMIDs for one [dp] year (PubMed caps esearch at 9,999 ids per query)
         q = f"({term}) AND {year}[dp]"
         r = self.esearch(q, retmax=9999)
         if int(r["count"]) > 9999:
@@ -180,44 +251,27 @@ class PubMed:
         for u in ids:
             d = res[u]
             if d["ds_meshterms"][0].lower() == heading.lower():
-                return {"heading": heading, "mesh_ui": d.get("ds_meshui"),
-                        "tree_numbers": "; ".join(x["treenum"] for x in d.get("ds_idxlinks", []) if x.get("treenum")),
-                        "year_introduced": d.get("ds_yearintroduced", "")}
+                return {"MeSH_Heading": heading, "MeSH_UI": d.get("ds_meshui"),
+                        "Tree_Numbers": "; ".join(x["treenum"] for x in d.get("ds_idxlinks", []) if x.get("treenum")),
+                        "Year_Introduced": d.get("ds_yearintroduced", "")}
         return None
 
 
 pm = PubMed(NCBI_EMAIL, NCBI_API_KEY)
 
 # %% [markdown]
-# ## 2. Search strategy (v2): exact strings
-#
-# **Rules (fixed before looking at results):**
-# 1. Each subspecialty is defined **only by MeSH descriptors searched as Major Topic** (`[majr]`, exploded),
-#    i.e. the disease is a central subject of the article, not a passing mention. No `[tiab]` free text,
-#    so all subspecialties are retrieved the same way (v1 gave neuro-oncology free-text terms, which
-#    also pick up non-MEDLINE records that the other four could never match).
-# 2. The parent descriptor's MeSH tree was audited descendant-by-descendant. Descendants whose literature is
-#    owned mainly by another specialty are excluded (see `EXCLUSION_REGISTRY`). Exclusion is implemented
-#    by **positive enumeration**: the parent is searched with `[majr:noexp]` and every retained child is
-#    listed, so a record is only lost if *all* of its in-branch major headings are excluded ones.
-# 3. Headings introduced after 2000 are flagged by the audit cell below. None of the parents are; a few small
-#    children are, and are reached through their older parents anyway.
-#
-# **Layers (each adds one filter to the previous one):**
-#
-# | Layer | Added filter | Role |
-# |---|---|---|
-# | L0 | Any MeSH heading (exploded; not necessarily major) | context only (≈ v1 scope) |
-# | L1 | MeSH **Major Topic** | |
-# | L2 | `humans[mh]` | |
-# | L3 | NOT non-primary publication types (reviews, case reports, letters, comments, editorials, guidelines, protocols, errata, retracted…) | |
-# | L4 | `english[la]` | **denominator**: primary research output |
-# | L5 | `"Clinical Trial"[pt]` (explodes to Phase I–IV, RCT, controlled, pragmatic, adaptive, equivalence trials) | **primary outcome**: trial publications |
+# # Search Strategy: MeSH Major Topic Definitions (Top 5 Subspecialties)
+# Each subspecialty is defined only by MeSH descriptors searched as Major Topic, built from an audited MeSH tree. Exclusions are made by listing every retained child heading (positive enumeration), never with `NOT`, and every exclusion is recorded with its reason.
 
 # %%
+# ==========================================
+# 1. SUBSPECIALTY DEFINITIONS (MeSH Major Topic only, no free text)
+# ==========================================
 # <<SEARCH_TERMS>>
 
-# A priori exclusions: descendant headings removed from each branch, with the reason.
+# ==========================================
+# 2. EXCLUSION REGISTRY (a priori; descendant headings removed from each branch, with the reason)
+# ==========================================
 EXCLUSION_REGISTRY = [
     ("Neuro-oncology", "Pituitary Neoplasms", "Endocrinology/neurosurgery literature; drug trials are endocrine (acromegaly, Cushing). Craniopharyngioma is added back explicitly."),
     ("Neuro-oncology", "Central Nervous System Cysts", "Non-neoplastic (arachnoid, colloid cysts)."),
@@ -258,21 +312,26 @@ EXCLUSION_REGISTRY = [
     ("Neuromuscular", "Acrodynia", "Toxicology (mercury)."),
     ("Neuromuscular", "Diabetic Foot", "Wound care / podiatry / vascular surgery (812 trial records)."),
 ]
-exclusion_df = pd.DataFrame(EXCLUSION_REGISTRY, columns=["subspecialty", "excluded_mesh_heading", "rationale"])
+exclusion_df = pd.DataFrame(EXCLUSION_REGISTRY, columns=["Subspecialty", "Excluded_MeSH_Heading", "Rationale"])
 
+# ==========================================
+# 3. NON-PRIMARY PUBLICATION TYPES (removed at L3)
+# ==========================================
 EXCL_PT = ('(Review[pt] OR "Systematic Review"[pt] OR "Meta-Analysis"[pt] OR "Case Reports"[pt] OR Letter[pt] OR Comment[pt] '
            'OR Editorial[pt] OR News[pt] OR "Newspaper Article"[pt] OR "Published Erratum"[pt] OR "Retracted Publication"[pt] '
            'OR "Expression of Concern"[pt] OR Biography[pt] OR "Historical Article"[pt] OR Interview[pt] OR Lecture[pt] '
            'OR "Practice Guideline"[pt] OR Guideline[pt] OR "Consensus Development Conference, NIH"[pt] OR "Clinical Trial Protocol"[pt] '
            'OR "Video-Audio Media"[pt] OR Portrait[pt] OR "Personal Narrative"[pt] OR "Duplicate Publication"[pt])')
 
-DISPLAY = {"Neuro-oncology": "Neuro-oncology", "Vascular Neurology/Stroke": "Vascular/Stroke",
-           "Cognitive/Behavioral (Dementia)": "Cognitive/Dementia", "Movement Disorders": "Movement Disorders",
-           "Neuromuscular": "Neuromuscular"}
-TOP5 = list(DISPLAY.values())
-CONCEPT = {DISPLAY[k]: "(" + " OR ".join(v) + ")" for k, v in SEARCH_TERMS.items()}
-CONCEPT["All neurology (C10)"] = '("Nervous System Diseases"[majr])'
-
+# ==========================================
+# 4. LAYERS (each adds one filter to the previous one)
+# ==========================================
+# L0  Any MeSH heading (exploded, not necessarily major) -> context only (about the v1 scope)
+# L1  MeSH Major Topic
+# L2  + humans[mh]
+# L3  + NOT non-primary publication types (EXCL_PT)
+# L4  + english[la]                                     -> primary research output (denominator)
+# L5  + "Clinical Trial"[pt] (Phase I-IV, RCT, ...)     -> clinical-trial publications (primary outcome)
 LAYERS = ["L0", "L1", "L2", "L3", "L4", "L5"]
 LAYER_LABEL = {"L0": "Any MeSH heading", "L1": "MeSH Major Topic", "L2": "+ Humans",
                "L3": "+ Primary research only", "L4": "+ English", "L5": "+ Clinical Trial [pt]"}
@@ -295,21 +354,35 @@ def layer(concept, L):
     raise ValueError(L)
 
 
-for name in TOP5:
-    print(f"\n=== {name}: L5 (primary outcome) ===\n{layer(CONCEPT[name], 'L5')}")
+# Short display names and the combined query for each subspecialty
+DISPLAY = {"Neuro-oncology": "Neuro-oncology", "Vascular Neurology/Stroke": "Vascular/Stroke",
+           "Cognitive/Behavioral (Dementia)": "Cognitive/Dementia", "Movement Disorders": "Movement Disorders",
+           "Neuromuscular": "Neuromuscular"}
+TOP5 = list(DISPLAY.values())
+CONCEPT = {DISPLAY[k]: "(" + " OR ".join(v) + ")" for k, v in SEARCH_TERMS.items()}
+CONCEPT["All neurology (C10)"] = '("Nervous System Diseases"[majr])'
 
-# %% [markdown]
-# ### 2a. Mechanical checks: every term recognised, translation logged, MeSH vintage audited
+print("--- Search definitions (full strings for every layer are saved to the query log and the workbook) ---")
+display(pd.DataFrame({"Subspecialty": TOP5,
+                      "MeSH_Headings_Searched": [len(SEARCH_TERMS[k]) for k in DISPLAY],
+                      "Headings_Excluded": [int((exclusion_df.Subspecialty == DISPLAY[k]).sum()) for k in DISPLAY]}))
+print("\nExample: Neuro-oncology, L5 (primary outcome)\n" + layer(CONCEPT["Neuro-oncology"], "L5"))
 
 # %%
+# =====================================================================
+# PART 1: EVERY QUERY MUST COME BACK WITH NO IGNORED OR UNKNOWN TERMS
+# =====================================================================
 translations = []
 for name, concept in CONCEPT.items():
     for L in LAYERS:
-        translations.append({"subspecialty": name, "layer": L, "query": layer(concept, L),
-                             "pubmed_translation": pm.check(layer(concept, L))})
+        q = layer(concept, L)
+        translations.append({"Subspecialty": name, "Layer": L, "Query": q, "PubMed_Translation": pm.check(q)})
 pd.DataFrame(translations).to_csv(f"{OUT}/query_log_{EXTRACTION_DATE}.csv", index=False)
 print(f"All {len(translations)} queries passed: no ignored or unrecognised terms.")
 
+# =====================================================================
+# PART 2: MeSH AUDIT (descriptor exists, unique ID, tree numbers, year introduced)
+# =====================================================================
 audit = []
 for k, terms in SEARCH_TERMS.items():
     for t in terms:
@@ -317,7 +390,7 @@ for k, terms in SEARCH_TERMS.items():
         rec = pm.mesh_record(h)
         if rec is None:
             raise QueryError(f"Not a MeSH descriptor: {h}")
-        rec.update({"subspecialty": DISPLAY[k], "search_tag": t.split("]")[0].split("[")[-1]})
+        rec.update({"Subspecialty": DISPLAY[k], "Search_Tag": t.split("]")[0].split("[")[-1]})
         audit.append(rec)
 mesh_audit = pd.DataFrame(audit)
 
@@ -327,187 +400,250 @@ def _intro(s):
     return int(m.group(1)) if m else np.nan
 
 
-mesh_audit["introduced_after_2000"] = mesh_audit["year_introduced"].map(_intro) > STUDY_START
+mesh_audit["Introduced_After_2000"] = mesh_audit["Year_Introduced"].map(_intro) > STUDY_START
+mesh_audit = mesh_audit[["Subspecialty", "MeSH_Heading", "MeSH_UI", "Search_Tag", "Year_Introduced", "Introduced_After_2000", "Tree_Numbers"]]
 mesh_audit.to_csv(f"{OUT}/mesh_audit.csv", index=False)
-display(mesh_audit[["subspecialty", "heading", "mesh_ui", "search_tag", "year_introduced", "introduced_after_2000", "tree_numbers"]])
+print("--- MeSH audit ---")
+display(mesh_audit)
 
 # %% [markdown]
-# ### 2b. Why these five? Ranking of nine disease-defined subspecialties (cumulative 2000–2025)
-# Selection rule, fixed in advance: the five largest by **L4 primary research output** under the corrected
-# definitions. Neurocritical care is excluded from ranking because it is a care setting, not a disease category
-# (Appendix A). Headache, Epilepsy, Neuroimmunology and Sleep fall below the cut.
+# ### Subspecialty Selection
+# The five largest subspecialties by cumulative 2000–2025 primary research output (L4) are analysed. This rule was fixed before looking at trends. Neurocritical care is not ranked because it is a care setting, not a disease category (see the last section).
 
 # %%
 rank_rows = []
-for name, concept in list((k, CONCEPT[k]) for k in TOP5) + [(k, "(" + " OR ".join(v) + ")") for k, v in RANKING_ONLY_TERMS.items()]:
+ranking_defs = [(s, CONCEPT[s]) for s in TOP5] + [(k, "(" + " OR ".join(v) + ")") for k, v in RANKING_ONLY_TERMS.items()]
+for name, concept in ranking_defs:
     pm.check(layer(concept, "L4"))
-    rank_rows.append({"subspecialty": name, "L1 major topic": pm.count_range(layer(concept, "L1")),
-                      "L4 primary research": pm.count_range(layer(concept, "L4")),
-                      "L5 trial publications": pm.count_range(layer(concept, "L5"))})
-ranking = pd.DataFrame(rank_rows).sort_values("L4 primary research", ascending=False).reset_index(drop=True)
+    rank_rows.append({"Subspecialty": name,
+                      "L1_Major_Topic": pm.count_range(layer(concept, "L1")),
+                      "L4_Primary_Research": pm.count_range(layer(concept, "L4")),
+                      "L5_Trial_Publications": pm.count_range(layer(concept, "L5"))})
+
+ranking = pd.DataFrame(rank_rows).sort_values("L4_Primary_Research", ascending=False).reset_index(drop=True)
 ranking.index += 1
-ranking["in top 5"] = ranking.index <= 5
+ranking["In_Top_5"] = ranking.index <= 5
 ranking.to_csv(f"{OUT}/subspecialty_ranking.csv")
+
+print("--- Cumulative 2000-2025 output by subspecialty (ranked by L4 primary research) ---")
 display(ranking)
-assert set(ranking.loc[ranking["in top 5"], "subspecialty"]) == set(TOP5), "Top-5 rule no longer matches TOP5: revisit"
+assert set(ranking.loc[ranking["In_Top_5"], "Subspecialty"]) == set(TOP5), "Top-5 rule no longer matches TOP5: revisit"
 
 # %% [markdown]
-# ## 3. Annual counts for every layer (each record counted in one year)
-# Numerators: the 5 subspecialties at L0–L5. Denominators at the same layer: all neurology (`"Nervous System
-# Diseases"[majr]`). `count_pdat_v1_method` repeats v1's year filter so the double counting can be seen.
+# # Data Extraction: Annual Counts 2000-2025
+# Counts for every layer (L0–L5) per subspecialty and year, plus all of neurology (`"Nervous System Diseases"[majr]`) as the denominator at the same layer. Each record is counted once, in its journal-issue year.
 
 # %%
+# =====================================================================
+# PART 1: ANNUAL COUNTS FOR EVERY LAYER
+# =====================================================================
+# [dp] matches both the e-publication and the print date, so records that also match the next year
+# (e-published in December, printed in January) are subtracted and counted in their print year.
+# Count_pdat_v1_method keeps v1's year filter, which counts those records in both years.
 rows = []
 series = [(s, L) for s in TOP5 for L in LAYERS] + [("All neurology (C10)", L) for L in ["L1", "L4", "L5"]]
+
+print("Starting data extraction (cached after the first run)...")
 for s, L in series:
     q = layer(CONCEPT[s], L)
     for y in YEARS:
         a = pm.count(f"({q}) AND {y}[dp]")
         b = pm.count(f"({q}) AND {y}[dp] AND {y + 1}[dp]")
-        rows.append({"subspecialty": s, "layer": L, "year": y, "n": a - b, "count_pdat_v1_method": a})
-counts = pd.DataFrame(rows)
-counts.to_csv(f"{OUT}/annual_counts_all_layers.csv", index=False)
-wide = counts.pivot_table(index=["subspecialty", "year"], columns="layer", values="n", aggfunc="sum").reset_index()
-display(wide[wide.subspecialty == "Neuro-oncology"].set_index("year")[LAYERS].T)
+        rows.append({"Subspecialty": s, "Layer": L, "Year": y, "Count": a - b, "Count_pdat_v1_method": a})
+
+df_counts = pd.DataFrame(rows)
+df_counts.to_csv(f"{OUT}/annual_counts_all_layers.csv", index=False)
+wide = df_counts.pivot_table(index=["Subspecialty", "Year"], columns="Layer", values="Count", aggfunc="sum").reset_index()
+
+print("--- Neuro-oncology: annual counts by layer ---")
+display(wide[wide.Subspecialty == "Neuro-oncology"].set_index("Year")[LAYERS].T)
+
+# =====================================================================
+# PART 2: ANALYSIS DATASET (one row per subspecialty-year)
+# =====================================================================
+den = df_counts[df_counts.Subspecialty == "All neurology (C10)"].pivot(index="Year", columns="Layer", values="Count")
+
+# Primary research output (L4) with the all-neurology denominator
+df_baseline = wide[wide.Subspecialty.isin(TOP5)][["Year", "Subspecialty", "L4"]].rename(columns={"L4": "Count"})
+df_baseline["Total_Neurology_Count"] = df_baseline.Year.map(den["L4"])
+
+# Clinical-trial publications (L5) with the all-neurology denominator
+df_trials = wide[wide.Subspecialty.isin(TOP5)][["Year", "Subspecialty", "L5"]].rename(columns={"L5": "Total_Trials"})
+df_trials["Total_Neurology_Trials"] = df_trials.Year.map(den["L5"])
+
+# Merge and add the yearly metrics
+df_merged = pd.merge(df_baseline, df_trials, on=["Year", "Subspecialty"], how="left")
+df_merged["Share_of_Neurology"] = 100 * df_merged.Count / df_merged.Total_Neurology_Count
+df_merged["Share_of_Neurology_Trials"] = 100 * df_merged.Total_Trials / df_merged.Total_Neurology_Trials
+df_merged["Trial_Intensity_Ratio"] = 100 * df_merged.Total_Trials / df_merged.Count  # trials per 100 primary articles
+df_merged["Year_Centered"] = df_merged.Year - STUDY_START
+df_merged.to_csv(f"{OUT}/analysis_panel.csv", index=False)
+
+print("\n--- Analysis dataset (first rows) ---")
+display(df_merged.head(10))
 
 # %% [markdown]
-# ## 4. Count cascade (PRISMA-style funnel) and overlap
-# Cumulative 2000–2025 (single range query, so no year double counting). The union row is the OR of the five definitions.
+# # PRISMA Flow Diagram
+# Cumulative 2000–2025 counts (one range query per box, so no record is counted twice). The union row is the OR of the five definitions. Report against **BIBLIO** (Montazeri et al., *Syst Rev* 2023;12:239) and document the search per **PRISMA-S**; validation is a precision estimate from a sample, not an exclusion step.
 
 # %%
+# =====================================================================
+# PART 1: COUNT CASCADE (2000-2025)
+# =====================================================================
 UNION = "(" + " OR ".join(CONCEPT[s] for s in TOP5) + ")"
 casc = []
 for s, c in [(s, CONCEPT[s]) for s in TOP5] + [("Union of 5", UNION)]:
-    rec = {"subspecialty": s}
+    rec = {"Subspecialty": s}
     for L in LAYERS:
         rec[L] = pm.count_range(layer(c, L))
     casc.append(rec)
-cascade = pd.DataFrame(casc).set_index("subspecialty")
+cascade_raw = pd.DataFrame(casc).set_index("Subspecialty")
+cascade = cascade_raw.copy()
 cascade.columns = [f"{L}: {LAYER_LABEL[L]}" for L in LAYERS]
 cascade.to_csv(f"{OUT}/count_cascade_2000_2025.csv")
+
+print("--- Count cascade, 2000-2025 ---")
 display(cascade)
 
+# =====================================================================
+# PART 2: OVERLAP BETWEEN SUBSPECIALTIES (L5 trial publications)
+# =====================================================================
 overlap = pd.DataFrame(index=TOP5, columns=TOP5, dtype=float)
 for a in TOP5:
     for b in TOP5:
         overlap.loc[a, b] = pm.count_range(f"({layer(CONCEPT[a], 'L5')}) AND ({layer(CONCEPT[b], 'L5')})")
 overlap_pct = overlap.div(np.diag(overlap), axis=0) * 100
 overlap.to_csv(f"{OUT}/overlap_L5_counts.csv")
-print("Trial publications shared between subspecialties (row %, L5, 2000-2025):")
+
+print("\n--- Trial publications shared between subspecialties (row %, L5, 2000-2025) ---")
 display(overlap_pct.round(1))
 n_union_L5 = pm.count_range(layer(UNION, "L5"))
 print(f"Sum of the 5 L5 sets = {int(np.diag(overlap).sum()):,}; unique records = {n_union_L5:,}; "
       f"records in >1 subspecialty counted more than once = {int(np.diag(overlap).sum()) - n_union_L5:,}")
 
-# %% [markdown]
-# ### 4a. Flow diagram drawn from the computed numbers
-# PRISMA 2020 is written for systematic reviews. For a bibliometric study, report against **BIBLIO**
-# (Montazeri et al., *Syst Rev* 2023;12:239) and document the search per **PRISMA-S**. A PRISMA-style flow
-# is still a good way to show how the analytic sample was derived, provided every box is computed.
-# Validation is shown as a precision (PPV) estimate from a sample; it is not an exclusion step applied to all records.
-
 # %%
-import graphviz
-
-U = pd.DataFrame(casc).set_index("subspecialty").loc["Union of 5"]
-per = pd.DataFrame(casc).set_index("subspecialty").loc[TOP5]
-
-
+# ---------------------------------------------------------
+# Execution Block: every number comes from the cascade above
+# ---------------------------------------------------------
 def fmt(n):
     return f"{int(n):,}"
 
 
-def prisma(U, per, ppv_text="Precision (PPV) from stratified random sample:\npending manual review (Section 8)"):
-    g = graphviz.Digraph("flow", format="png")
-    g.attr(rankdir="TB", splines="ortho", nodesep="0.4", ranksep="0.35")
-    g.attr("node", shape="box", style="filled", fillcolor="#f8f9fa", fontname="Helvetica", fontsize="10")
-    g.node("id", f"Identification\nMEDLINE records, {STUDY_START}–{STUDY_END}, with any MeSH heading\nfrom the 5 subspecialty branches (n = {fmt(U['L0'])})")
-    steps = [("L1", "Heading not a MeSH Major Topic"), ("L2", "Not human research"),
-             ("L3", "Non-primary publication type\n(review, case report, letter, comment, editorial,\nguideline, protocol, erratum, retracted, other)"),
-             ("L4", "Not English")]
-    prev, prev_n = "id", U["L0"]
-    for i, (L, why) in enumerate(steps):
-        g.node(f"p{i}", shape="point", width="0", height="0")
-        g.node(f"x{i}", f"Excluded: {why}\n(n = {fmt(prev_n - U[L])})", fillcolor="#ffebee")
-        g.node(L, f"Records remaining (n = {fmt(U[L])})")
-        g.edge(prev, f"p{i}", dir="none"); g.edge(f"p{i}", L); g.edge(f"p{i}", f"x{i}")
-        with g.subgraph() as s:
-            s.attr(rank="same"); s.node(f"p{i}"); s.node(f"x{i}")
-        prev, prev_n = L, U[L]
-    g.node("pt", shape="point", width="0", height="0")
-    g.node("xt", f"Primary research, not a clinical trial\n(kept as denominator, n = {fmt(U['L4'] - U['L5'])})", fillcolor="#fff8e1")
-    g.node("inc", "Included: clinical-trial publications\n" + f"(unique n = {fmt(U['L5'])})\n" +
-           "\n".join(f"• {s}: {fmt(per.loc[s, 'L5'])}" for s in TOP5) +
-           "\n(categories overlap; see overlap matrix)", fillcolor="#e8f5e9")
-    g.node("val", ppv_text, fillcolor="#e3f2fd")
-    g.edge("L4", "pt", dir="none"); g.edge("pt", "inc"); g.edge("pt", "xt")
-    with g.subgraph() as s:
-        s.attr(rank="same"); s.node("pt"); s.node("xt")
-    g.edge("inc", "val", style="dashed")
-    return g
+U = cascade_raw.loc["Union of 5"]
+pipeline_counts = {
+    'years': f"{STUDY_START}–{STUDY_END}",
+    'identified': fmt(U['L0']),
+    'excl_major': fmt(U['L0'] - U['L1']), 'after_major': fmt(U['L1']),
+    'excl_humans': fmt(U['L1'] - U['L2']), 'after_humans': fmt(U['L2']),
+    'excl_pubtype': fmt(U['L2'] - U['L3']), 'after_pubtype': fmt(U['L3']),
+    'excl_english': fmt(U['L3'] - U['L4']), 'after_english': fmt(U['L4']),
+    'not_trial': fmt(U['L4'] - U['L5']),
+    'final_trials': fmt(U['L5']),
+    'per_subspecialty': {s: fmt(cascade_raw.loc[s, 'L5']) for s in TOP5},
+    'validation': "Precision (PPV) from stratified random sample:\npending manual review (Validation Sample section)",
+}
 
+# Generate and render the diagram
+prisma_chart = generate_prisma_flow(pipeline_counts)
 
-flow = prisma(U, per)
-flow.render(f"{OUT}/flow_diagram", cleanup=True)
-display(flow)
+# Save a high-res PNG for the manuscript submission
+prisma_chart.render(f"{OUT}/flow_diagram", format='png', cleanup=True)
+
+# Display inline in the notebook
+display(prisma_chart)
 
 # %% [markdown]
-# ## 5. Descriptive figures
+# # Overall Publication Volume Trend 2000-2025
+# Primary research articles (L4) and clinical-trial publications (L5) per year, each subspecialty's share of all neurology trial publications, and trial intensity (trial publications per 100 primary research articles).
 
 # %%
-sns.set_theme(style="whitegrid")
-PALETTE = {"Neuro-oncology": "#b71c1c", "Vascular/Stroke": "#1f77b4", "Cognitive/Dementia": "#2ca02c",
-           "Movement Disorders": "#9467bd", "Neuromuscular": "#ff7f0e"}
-den = counts[(counts.subspecialty == "All neurology (C10)")].pivot(index="year", columns="layer", values="n")
-panel = wide[wide.subspecialty.isin(TOP5)].copy()
-panel["den_L5"] = panel.year.map(den["L5"])
-panel["den_L4"] = panel.year.map(den["L4"])
-panel["share_of_neurology_trials_pct"] = 100 * panel["L5"] / panel["den_L5"]
-panel["trials_per_100_primary"] = 100 * panel["L5"] / panel["L4"]
-panel.to_csv(f"{OUT}/analysis_panel.csv", index=False)
+fig, axes = plt.subplots(2, 2, figsize=(18, 12))
+panels = [("Count", "A. Primary research articles per year (L4)", "Number of Publications"),
+          ("Total_Trials", "B. Clinical-trial publications per year (L5)", "Number of Trial Publications"),
+          ("Share_of_Neurology_Trials", "C. Share of all neurology trial publications", "Share (%)"),
+          ("Trial_Intensity_Ratio", "D. Trial publications per 100 primary research articles", "Trials per 100 Articles")]
 
-fig, ax = plt.subplots(1, 3, figsize=(20, 5.5))
+for ax, (col, title, ylabel) in zip(axes.flatten(), panels):
+    for s in TOP5:
+        d = df_merged[df_merged.Subspecialty == s].sort_values("Year")
+        ax.plot(d.Year, d[col], marker='o', markersize=4, linewidth=3.5 if s == "Neuro-oncology" else 2,
+                color=PALETTE[s], label=s)
+    # Shaded: automated MeSH indexing era
+    ax.axvspan(2021.5, 2025.5, color='grey', alpha=0.08)
+    ax.set_title(title, fontsize=15, fontweight='bold')
+    ax.set_xlabel('Year', fontsize=12)
+    ax.set_ylabel(ylabel, fontsize=12)
+    ax.set_xticks(range(2000, 2026, 2))
+    ax.tick_params(axis='x', rotation=45)
+
+# Master legend at the top of the figure
+handles, labels = axes[0, 0].get_legend_handles_labels()
+fig.legend(handles, labels, loc='upper center', ncol=5, fontsize=13, title="Subspecialty", title_fontsize=14,
+           bbox_to_anchor=(0.5, 0.955))
+fig.suptitle('Publication and Clinical-Trial Output of the Top 5 Neurology Subspecialties (2000-2025)',
+             fontsize=20, fontweight='bold', y=0.995)
+fig.text(0.5, 0.005, "Shaded: automated MeSH indexing era (MTIA from April 2022; MTIX from 2024). C is robust to indexing changes because "
+         "numerator and denominator are indexed the same way.\nD falls for every subspecialty partly because NLM assigns the Clinical Trial "
+         "publication type less often over time: compare subspecialties rather than reading D as an absolute trend.",
+         ha='center', fontsize=10)
+plt.tight_layout(rect=[0, 0.04, 1, 0.9])
+plt.savefig(f"{OUT}/fig1_counts_share_intensity.png", dpi=200, bbox_inches='tight')
+plt.show()
+
+# %% [markdown]
+# ### Growth & Intensity Metrics
+# Values in 2000 and 2025 for each subspecialty and for all of neurology. These are descriptive; growth rates are modelled on all 26 years in the next section.
+
+# %%
+# 1. First and last year of the study window for each subspecialty
+rows = []
 for s in TOP5:
-    d = panel[panel.subspecialty == s]
-    lw = 3 if s == "Neuro-oncology" else 1.8
-    ax[0].plot(d.year, d.L5, marker="o", ms=3, lw=lw, color=PALETTE[s], label=s)
-    ax[1].plot(d.year, d.share_of_neurology_trials_pct, marker="o", ms=3, lw=lw, color=PALETTE[s], label=s)
-    ax[2].plot(d.year, d.trials_per_100_primary, marker="o", ms=3, lw=lw, color=PALETTE[s], label=s)
-ax[0].set(title="A. Clinical-trial publications per year (L5)", ylabel="Publications", xlabel="Year")
-ax[1].set(title="B. Share of all neurology trial publications", ylabel="%", xlabel="Year")
-ax[2].set(title="C. Trial publications per 100 primary research articles", ylabel="per 100", xlabel="Year")
-ax[0].legend(frameon=False)
-for a in ax:
-    a.axvspan(2021.5, 2025.5, color="grey", alpha=0.08)
-fig.text(0.5, -0.04, "Shaded: automated MeSH indexing era (MTIA Apr-2022; MTIX 2024). B is robust to indexing changes because numerator and "
-         "denominator are indexed by the same system.\nC drifts down for every subspecialty partly because NLM assigns the Clinical Trial "
-         "publication type less often over time; read C comparatively (between subspecialties), not as an absolute trend.", ha="center", fontsize=9)
-plt.tight_layout(); plt.savefig(f"{OUT}/fig1_counts_share_intensity.png", dpi=200, bbox_inches="tight"); plt.show()
+    d = df_merged[df_merged.Subspecialty == s].set_index("Year")
+    rows.append({"Subspecialty": s,
+                 "Primary_Research_2000": d.loc[2000, "Count"], "Primary_Research_2025": d.loc[2025, "Count"],
+                 "Research_Fold_Change": d.loc[2025, "Count"] / d.loc[2000, "Count"],
+                 "Trials_2000": d.loc[2000, "Total_Trials"], "Trials_2025": d.loc[2025, "Total_Trials"],
+                 "Trials_Fold_Change": d.loc[2025, "Total_Trials"] / d.loc[2000, "Total_Trials"],
+                 "Share_of_Neurology_2000 (%)": d.loc[2000, "Share_of_Neurology"],
+                 "Share_of_Neurology_2025 (%)": d.loc[2025, "Share_of_Neurology"],
+                 "Share_of_Neurology_Trials_2000 (%)": d.loc[2000, "Share_of_Neurology_Trials"],
+                 "Share_of_Neurology_Trials_2025 (%)": d.loc[2025, "Share_of_Neurology_Trials"],
+                 "Trials_per_100_Primary_2000": d.loc[2000, "Trial_Intensity_Ratio"],
+                 "Trials_per_100_Primary_2025": d.loc[2025, "Trial_Intensity_Ratio"]})
+
+# 2. All of neurology, for reference
+rows.append({"Subspecialty": "All neurology",
+             "Primary_Research_2000": den.loc[2000, "L4"], "Primary_Research_2025": den.loc[2025, "L4"],
+             "Research_Fold_Change": den.loc[2025, "L4"] / den.loc[2000, "L4"],
+             "Trials_2000": den.loc[2000, "L5"], "Trials_2025": den.loc[2025, "L5"],
+             "Trials_Fold_Change": den.loc[2025, "L5"] / den.loc[2000, "L5"],
+             "Share_of_Neurology_2000 (%)": 100.0, "Share_of_Neurology_2025 (%)": 100.0,
+             "Share_of_Neurology_Trials_2000 (%)": 100.0, "Share_of_Neurology_Trials_2025 (%)": 100.0,
+             "Trials_per_100_Primary_2000": 100 * den.loc[2000, "L5"] / den.loc[2000, "L4"],
+             "Trials_per_100_Primary_2025": 100 * den.loc[2025, "L5"] / den.loc[2025, "L4"]})
+
+summary_df = pd.DataFrame(rows).set_index("Subspecialty")
+summary_df.round(3).to_csv(f"{OUT}/growth_2000_vs_2025.csv")
+
+print(f"--- {STUDY_START} vs {STUDY_END} (descriptive) ---")
+display(summary_df.round(2))
 
 # %% [markdown]
-# ## 6. Statistics
+# # Growth Rate Models (Negative Binomial, 2000-2025)
+# Negative-binomial (NB2) regression of annual counts on year (centred at 2000), dispersion estimated by maximum likelihood, Newey–West (HAC, 2 lags) standard errors. APC = annual percent change = 100 × (e<sup>β</sup> − 1).
+# * **Relative growth** (primary): trial publications, offset = all neurology trial publications → APC in the share of neurology trials
+# * **Translational intensity**: trial publications, offset = own primary research → APC in trials per primary article
+# * **Research output growth**: primary research, offset = all neurology primary research → APC in the share of neurology research
+# * **Absolute growth**: trial publications, no offset (context only; driven largely by the growth of PubMed)
 #
-# **Model.** Negative-binomial (NB2) regression with dispersion estimated by maximum likelihood (v1 either
-# failed to converge or fixed α = 1), year centred at 2000, and an offset:
-#
-# * **Relative growth** (primary): `L5 ~ year` with offset log(all-neurology L5). exp(β) − 1 is the
-#   **annual % change (APC) in the subspecialty's share of neurology trial publications**. Because numerator
-#   and denominator are indexed by the same system, changes in PubMed size and NLM indexing cancel out.
-# * **Translational intensity**: `L5 ~ year` with offset log(own L4). APC in trial publications per primary
-#   research article.
-# * **Research output growth**: `L4 ~ year` with offset log(all-neurology L4): APC in the subspecialty's share of
-#   neurology primary research.
-# * **Absolute growth**: no offset (context only; driven largely by growth of PubMed itself).
-#
-# Standard errors are Newey–West (HAC, 2 lags) because annual counts are autocorrelated. With 26
-# yearly points per subspecialty, p-values are not effect sizes and must not be used to *rank* subspecialties (v1 did).
+# With 26 yearly points, p-values are not effect sizes and are not used to rank subspecialties.
 
 # %%
-panel["t"] = panel.year - STUDY_START
-
-
+# =====================================================================
+# PART 1: MODEL FUNCTIONS
+# =====================================================================
 def fit_nb(endog, exog, offset=None, **cov):
-    """NB2 by maximum likelihood, started from the Poisson solution; tries several optimisers and
+    """NB2 by maximum likelihood, started from the Poisson solution. Tries several optimisers and
     refuses to return a non-converged fit (v1 silently reported one)."""
     import warnings
     from statsmodels.tools.sm_exceptions import ConvergenceWarning, HessianInversionWarning
@@ -516,8 +652,8 @@ def fit_nb(endog, exog, offset=None, **cov):
     for method in ("bfgs", "newton", "nm"):
         try:
             with warnings.catch_warnings():
-                warnings.simplefilter("ignore", ConvergenceWarning)   # convergence is checked explicitly below
-                warnings.simplefilter("ignore", RuntimeWarning)       # log(negative alpha) in trial steps of the optimiser
+                warnings.simplefilter("ignore", ConvergenceWarning)       # convergence is checked explicitly below
+                warnings.simplefilter("ignore", RuntimeWarning)           # log(negative alpha) in trial steps of the optimiser
                 warnings.simplefilter("ignore", HessianInversionWarning)  # non-finite SEs are rejected below
                 m = sm.NegativeBinomial(endog, exog, offset=offset).fit(start_params=start, method=method,
                                                                         maxiter=10000, disp=0, **cov)
@@ -529,75 +665,106 @@ def fit_nb(endog, exog, offset=None, **cov):
 
 
 def nb_apc(d, y, offset=None, cov="HAC"):
-    d = d.sort_values("year")
-    X = sm.add_constant(d[["t"]].astype(float))
+    d = d.sort_values("Year")
+    X = sm.add_constant(d[["Year_Centered"]].astype(float))
     off = np.log(d[offset].astype(float)) if offset else None
     kw = dict(cov_type="HAC", cov_kwds={"maxlags": 2}) if cov == "HAC" else {}
     m = fit_nb(d[y].astype(float), X, off, **kw)
-    b, (lo, hi) = m.params["t"], m.conf_int().loc["t"]
+    b, (lo, hi) = m.params["Year_Centered"], m.conf_int().loc["Year_Centered"]
     return {"APC_%": 100 * (np.exp(b) - 1), "CI_low": 100 * (np.exp(lo) - 1), "CI_high": 100 * (np.exp(hi) - 1),
-            "p": m.pvalues["t"], "alpha": m.params["alpha"]}
+            "p": m.pvalues["Year_Centered"], "alpha": m.params["alpha"]}
 
 
+# =====================================================================
+# PART 2: ANNUAL PERCENT CHANGE FOR EACH SUBSPECIALTY AND METRIC
+# =====================================================================
+METRICS = [("Relative growth (share of neurology trials)", "Total_Trials", "Total_Neurology_Trials"),
+           ("Translational intensity (trials per primary article)", "Total_Trials", "Count"),
+           ("Research output growth (share of neurology primary research)", "Count", "Total_Neurology_Count"),
+           ("Absolute growth (trial publications)", "Total_Trials", None)]
 res = []
 for s in TOP5:
-    d = panel[panel.subspecialty == s]
-    for label, yv, off in [("Relative growth (share of neurology trials)", "L5", "den_L5"),
-                           ("Translational intensity (trials per primary article)", "L5", "L4"),
-                           ("Research output growth (share of neurology primary research)", "L4", "den_L4"),
-                           ("Absolute growth (trial publications)", "L5", None)]:
-        res.append({"subspecialty": s, "metric": label, **nb_apc(d, yv, off)})
+    d = df_merged[df_merged.Subspecialty == s]
+    for label, yv, off in METRICS:
+        res.append({"Subspecialty": s, "Metric": label, **nb_apc(d, yv, off)})
 apc = pd.DataFrame(res)
 apc.to_csv(f"{OUT}/apc_by_subspecialty.csv", index=False)
-display(apc.pivot(index="subspecialty", columns="metric", values="APC_%").round(2))
+
+print("--- Annual percent change (APC, %) by subspecialty and metric ---")
+display(apc.pivot(index="Subspecialty", columns="Metric", values="APC_%").loc[TOP5].round(2))
+print("\n--- Full results (95% CI, HAC p-value, NB dispersion) ---")
 display(apc.round(4))
 
+# %%
+# =====================================================================
+# MANUSCRIPT FIGURE: SHARE OF NEUROLOGY RESEARCH vs SHARE OF NEUROLOGY TRIALS
+# =====================================================================
+fig, axes = plt.subplots(1, 2, figsize=(18, 6.5), sharey=True)
+order_rows = (apc[apc.Metric == METRICS[0][0]].sort_values("APC_%", ascending=True).Subspecialty.tolist())
+panels = [(METRICS[2][0], "Share of Neurology Primary Research (L4)"),
+          (METRICS[0][0], "Share of Neurology Trial Publications (L5)")]
+
+for ax, (metric, title) in zip(axes, panels):
+    d = apc[apc.Metric == metric].set_index("Subspecialty").loc[order_rows]
+    colors = ['#b71c1c' if s == 'Neuro-oncology' else '#455a64' for s in d.index]
+    ax.barh(d.index, d["APC_%"], color=colors, edgecolor='black',
+            xerr=[d["APC_%"] - d.CI_low, d.CI_high - d["APC_%"]], capsize=5, error_kw={'linewidth': 1.2})
+    ax.axvline(0, color='black', linewidth=1)
+    # Annotate bars with the APC, outside the confidence interval
+    span = d.CI_high.max() - d.CI_low.min()
+    for i, (v, lo, hi) in enumerate(zip(d["APC_%"], d.CI_low, d.CI_high)):
+        x, ha = (hi + 0.03 * span, 'left') if v >= 0 else (lo - 0.03 * span, 'right')
+        ax.text(x, i, f"{v:+.2f}%", va='center', ha=ha, fontsize=11, fontweight='bold')
+    ax.set_xlim(min(d.CI_low.min(), 0) - 0.25 * span, max(d.CI_high.max(), 0) + 0.25 * span)
+    ax.set_title(title, fontsize=15, fontweight='bold')
+    ax.set_xlabel('Annual Percent Change, % per year (95% CI)', fontsize=12, fontweight='bold')
+axes[0].set_ylabel('Neurology Subspecialty', fontsize=12, fontweight='bold')
+fig.suptitle('Annual Percent Change in Share of All Neurology, 2000-2025 (Negative Binomial)',
+             fontsize=18, fontweight='bold')
+plt.tight_layout()
+plt.savefig(f"{OUT}/fig3_apc_share_research_vs_trials.png", dpi=200, bbox_inches='tight')
+plt.show()
+
 # %% [markdown]
-# ### 6a. Is neuro-oncology faster than each comparator? (pooled model, interaction terms)
-# One NB model over all five subspecialties: `L5 ~ t * subspecialty` with offset log(all-neurology L5) and
-# neuro-oncology as reference. Each interaction is the comparator's log-slope minus neuro-oncology's.
-# **Ratio < 1** means the comparator grew more slowly than neuro-oncology. Cluster-robust SEs by year (shared denominator);
-# Benjamini–Hochberg FDR across the 4 comparisons.
+# ### Neuro-oncology vs Each Comparator (Interaction Model)
+# One pooled NB model over all five subspecialties with neuro-oncology as reference. A ratio above 1 means the comparator grew faster than neuro-oncology. Standard errors clustered by year (shared denominator); Benjamini–Hochberg FDR across the 4 comparisons.
 
 # %%
 def pooled_contrasts(df, offset_col, label):
     d = df.copy()
-    d["sub"] = pd.Categorical(d.subspecialty, categories=TOP5)
-    import patsy
-    yv, X = patsy.dmatrices("L5 ~ t * C(sub, Treatment('Neuro-oncology'))", d, return_type="dataframe")
+    d["Subspecialty"] = pd.Categorical(d.Subspecialty, categories=TOP5)
+    yv, X = patsy.dmatrices("Total_Trials ~ Year_Centered * C(Subspecialty, Treatment('Neuro-oncology'))", d,
+                            return_type="dataframe")
     m = fit_nb(yv.iloc[:, 0], X, np.log(d[offset_col].astype(float)),
-               cov_type="cluster", cov_kwds={"groups": np.asarray(d["year"])})
-    terms = [t for t in m.params.index if t.startswith("t:")]
+               cov_type="cluster", cov_kwds={"groups": np.asarray(d["Year"])})
+    terms = [t for t in m.params.index if t.startswith("Year_Centered:")]
     ci = m.conf_int().loc[terms]
-    out = pd.DataFrame({"model": label,
-                        "comparator": [re.search(r"\[T\.(.*)\]", t).group(1) for t in terms],
-                        "growth_ratio_vs_neuro_onc": np.exp(m.params[terms]).values,
+    out = pd.DataFrame({"Model": label,
+                        "Comparator": [re.search(r"\[T\.(.*)\]", t).group(1) for t in terms],
+                        "Growth_Ratio_vs_Neuro_Onc": np.exp(m.params[terms]).values,
                         "CI_low": np.exp(ci[0]).values, "CI_high": np.exp(ci[1]).values,
                         "p": m.pvalues[terms].values})
     out["p_FDR"] = multipletests(out.p, method="fdr_bh")[1]
     return out
 
 
-contrasts = pd.concat([pooled_contrasts(panel, "den_L5", "Share of neurology trials"),
-                       pooled_contrasts(panel, "L4", "Translational intensity")])
+contrasts = pd.concat([pooled_contrasts(df_merged, "Total_Neurology_Trials", "Share of neurology trials"),
+                       pooled_contrasts(df_merged, "Count", "Translational intensity")])
 contrasts.to_csv(f"{OUT}/neuro_onc_vs_comparators.csv", index=False)
+
+print("--- Comparator growth relative to neuro-oncology (ratio of annual growth factors) ---")
 display(contrasts.round(4))
 
 # %% [markdown]
-# ### 6b. Joinpoint (segmented) analysis of the relative-growth series
-# Segmented NB regression on the log scale (as in NCI Joinpoint), 0–2 joinpoints at integer years, each
-# segment ≥ 4 years and no joinpoint in the first or last 3 years, number of joinpoints chosen by **BIC**.
-# A 95% CI for a single joinpoint's location comes from a parametric bootstrap (B = 200).
-# v1 always forced exactly one break, on raw counts, with an unseeded optimiser and no minimum segment length.
-# That is how it reported a neuro-oncology "inflection" in 2003, estimated from only four points.
+# # Inflection Point Comparison
+# Segmented (joinpoint) NB regression of each subspecialty's share of neurology trial publications, as in NCI Joinpoint: 0–2 joinpoints chosen by **BIC**, each segment at least 4 years, no joinpoint in the first or last 3 years. The 95% CI for a single joinpoint comes from a parametric bootstrap (B = 200, seed 2025).
 
 # %%
-from itertools import combinations
-
-
+# =====================================================================
+# PART 1: JOINPOINT FUNCTIONS
+# =====================================================================
 def _design(t, knots):
-    X = np.column_stack([np.ones_like(t), t] + [np.clip(t - k, 0, None) for k in knots])
-    return X
+    return np.column_stack([np.ones_like(t), t] + [np.clip(t - k, 0, None) for k in knots])
 
 
 def _fit(y, t, off, knots, alpha):
@@ -610,7 +777,7 @@ def joinpoint(y, t, off, max_jp=2, min_seg=4, edge=3, J_values=None):
     try:
         alpha = max(float(np.asarray(fit_nb(y, sm.add_constant(t), off).params)[-1]), 1e-8)
     except RuntimeError:
-        alpha = 1e-8   # no detectable over-dispersion: Poisson limit
+        alpha = 1e-8  # no detectable over-dispersion: Poisson limit
     cands = [k for k in t[edge:-edge]]
     best = {"k": 0, "knots": (), "bic": np.inf}
     for J in (J_values if J_values is not None else range(0, max_jp + 1)):
@@ -648,54 +815,105 @@ def bootstrap_jp(y, t, off, res, B=200, seed=2025):
     return tuple(int(STUDY_START + x) for x in np.percentile(locs, [2.5, 97.5])) if locs else (None, None)
 
 
-jp_rows = []
+# =====================================================================
+# PART 2: JOINPOINTS FOR EACH SUBSPECIALTY
+# =====================================================================
+jp_rows, jp_fits = [], {}
 for s in TOP5:
-    d = panel[panel.subspecialty == s].sort_values("year")
-    r = joinpoint(d.L5, d.t, np.log(d.den_L5))
-    ci = bootstrap_jp(d.L5.values, d.t.values.astype(float), np.log(d.den_L5.values), r)
-    jp_rows.append({"subspecialty": s, "n_joinpoints": r["n_joinpoints"], "joinpoints": r["joinpoints"],
-                    "joinpoint_95CI (if 1)": ci, "segment_APC_% (share of neurology trials)": r["segment_APC_%"],
+    d = df_merged[df_merged.Subspecialty == s].sort_values("Year")
+    r = joinpoint(d.Total_Trials, d.Year_Centered, np.log(d.Total_Neurology_Trials))
+    ci = bootstrap_jp(d.Total_Trials.values, d.Year_Centered.values.astype(float), np.log(d.Total_Neurology_Trials.values), r)
+    jp_fits[s] = {**r, "ci": ci}
+    jp_rows.append({"Subspecialty": s, "N_Joinpoints": r["n_joinpoints"], "Joinpoints": r["joinpoints"],
+                    "Joinpoint_95CI (if 1)": ci, "Segment_APC_% (share of neurology trials)": r["segment_APC_%"],
                     "AAPC_% 2000-2025": r["AAPC_%"]})
 jp = pd.DataFrame(jp_rows)
 jp.to_csv(f"{OUT}/joinpoint_share_of_neurology_trials.csv", index=False)
+
+print("--- Joinpoint results: share of neurology trial publications ---")
 display(jp)
 
+# %%
+fig, axes = plt.subplots(3, 2, figsize=(16, 16), sharex=True)
+axes = axes.flatten()
+
+for idx, s in enumerate(TOP5):
+    d = df_merged[df_merged.Subspecialty == s].sort_values("Year")
+    r = jp_fits[s]
+    fitted_share = 100 * np.asarray(r["fit"].fittedvalues) / d.Total_Neurology_Trials.values
+    ax = axes[idx]
+
+    # Observed share and the fitted segmented trend
+    ax.scatter(d.Year, d.Share_of_Neurology_Trials, color=PALETTE[s], alpha=0.6, s=40, label='Observed')
+    ax.plot(d.Year, fitted_share, color=PALETTE[s], linewidth=3, label='Joinpoint model')
+
+    # Joinpoints (dashed) and the segment APCs
+    for k in r["joinpoints"]:
+        ax.axvline(k, color='crimson', linestyle='--', linewidth=2)
+    if r["n_joinpoints"] == 0:
+        note = f"No joinpoint (BIC)\nAPC {r['segment_APC_%'][0]:+.2f}% per year"
+    else:
+        ci_txt = f" (95% CI {r['ci'][0]}–{r['ci'][1]})" if r["ci"][0] is not None else ""
+        note = (f"Joinpoint{'s' if r['n_joinpoints'] > 1 else ''}: {', '.join(map(str, r['joinpoints']))}{ci_txt}\n"
+                f"Segment APC: {' → '.join(f'{v:+.2f}%' for v in r['segment_APC_%'])}\nAAPC {r['AAPC_%']:+.2f}%")
+    # Leave empty space at the bottom of each panel for the results box
+    lo_y = min(d.Share_of_Neurology_Trials.min(), fitted_share.min())
+    hi_y = max(d.Share_of_Neurology_Trials.max(), fitted_share.max())
+    ax.set_ylim(lo_y - 0.4 * (hi_y - lo_y), hi_y + 0.08 * (hi_y - lo_y))
+    ax.text(0.02, 0.03, note, transform=ax.transAxes, fontsize=10.5, va='bottom',
+            bbox=dict(boxstyle='round', facecolor='white', alpha=0.9, edgecolor='#cccccc'))
+
+    ax.set_title(s, fontsize=15, fontweight='bold')
+    ax.set_ylabel('Share of Neurology Trials (%)', fontsize=12)
+    ax.set_xticks(range(2000, 2026, 5))
+    if idx >= 3:
+        ax.set_xlabel('Year', fontsize=12)
+        ax.tick_params(axis='x', labelbottom=True)
+
+axes[5].axis('off')
+handles = [plt.Line2D([], [], marker='o', linestyle='', color='#455a64', alpha=0.6, markersize=8),
+           plt.Line2D([], [], color='#455a64', linewidth=3),
+           plt.Line2D([], [], color='crimson', linestyle='--', linewidth=2)]
+axes[5].legend(handles, ['Observed share', 'Joinpoint model (NB, BIC-selected)', 'Joinpoint'],
+               loc='center', fontsize=13, frameon=False)
+fig.suptitle('Inflection Points in Share of Neurology Clinical-Trial Publications (2000-2025)',
+             fontsize=20, fontweight='bold', y=0.995)
+plt.tight_layout(rect=[0, 0, 1, 0.97])
+plt.savefig(f"{OUT}/fig4_joinpoints_share_of_trials.png", dpi=200, bbox_inches='tight')
+plt.show()
+
 # %% [markdown]
-# ### 6c. Sensitivity analyses (relative-growth APC)
-# * excluding 2020–2021 (COVID publication surge)
-# * 2000–2021 only (before fully automated MeSH indexing)
-# * excluding 2025 (most recent year; least complete indexing)
-# * the v1 year filter (`pdat`, double counts boundary records)
+# ### Sensitivity Analyses
+# Relative-growth APC re-estimated excluding 2020–2021 (COVID publication surge), for 2000–2021 only (before fully automated MeSH indexing), excluding 2025 (least complete indexing), and with v1's year filter (`pdat`, which counts boundary records twice).
 
 # %%
 sens = []
-cnt_v1 = counts.pivot_table(index=["subspecialty", "year"], columns="layer", values="count_pdat_v1_method").reset_index()
+cnt_v1 = df_counts.pivot_table(index=["Subspecialty", "Year"], columns="Layer", values="Count_pdat_v1_method").reset_index()
+den_v1 = cnt_v1[cnt_v1.Subspecialty == "All neurology (C10)"].set_index("Year")["L5"]
 for s in TOP5:
-    d = panel[panel.subspecialty == s]
-    sens.append({"subspecialty": s, "analysis": "Main (2000-2025)", **nb_apc(d, "L5", "den_L5")})
-    sens.append({"subspecialty": s, "analysis": "Excl. 2020-2021", **nb_apc(d[~d.year.isin([2020, 2021])], "L5", "den_L5")})
-    sens.append({"subspecialty": s, "analysis": "2000-2021 only", **nb_apc(d[d.year <= 2021], "L5", "den_L5")})
-    sens.append({"subspecialty": s, "analysis": "Excl. 2025", **nb_apc(d[d.year <= 2024], "L5", "den_L5")})
-    dv = cnt_v1[cnt_v1.subspecialty == s].copy(); dv["t"] = dv.year - STUDY_START
-    dv["den"] = dv.year.map(cnt_v1[cnt_v1.subspecialty == "All neurology (C10)"].set_index("year")["L5"])
-    sens.append({"subspecialty": s, "analysis": "v1 year filter (pdat)", **nb_apc(dv, "L5", "den")})
+    d = df_merged[df_merged.Subspecialty == s]
+    sens.append({"Subspecialty": s, "Analysis": "Main (2000-2025)", **nb_apc(d, "Total_Trials", "Total_Neurology_Trials")})
+    sens.append({"Subspecialty": s, "Analysis": "Excl. 2020-2021", **nb_apc(d[~d.Year.isin([2020, 2021])], "Total_Trials", "Total_Neurology_Trials")})
+    sens.append({"Subspecialty": s, "Analysis": "2000-2021 only", **nb_apc(d[d.Year <= 2021], "Total_Trials", "Total_Neurology_Trials")})
+    sens.append({"Subspecialty": s, "Analysis": "Excl. 2025", **nb_apc(d[d.Year <= 2024], "Total_Trials", "Total_Neurology_Trials")})
+    dv = cnt_v1[cnt_v1.Subspecialty == s].copy()
+    dv["Year_Centered"] = dv.Year - STUDY_START
+    dv["Total_Neurology_Trials"] = dv.Year.map(den_v1)
+    sens.append({"Subspecialty": s, "Analysis": "v1 year filter (pdat)", **nb_apc(dv, "L5", "Total_Neurology_Trials")})
 sens = pd.DataFrame(sens)
 sens.to_csv(f"{OUT}/sensitivity_relative_growth.csv", index=False)
-display(sens.pivot(index="subspecialty", columns="analysis", values="APC_%").round(2))
+
+print("--- Relative-growth APC (%) under each sensitivity analysis ---")
+display(sens.pivot(index="Subspecialty", columns="Analysis", values="APC_%").loc[TOP5].round(2))
 
 # %% [markdown]
-# ## 7. Record-level dataset: one row per clinical-trial publication (the "big spreadsheet")
-# PMIDs are retrieved year by year (PubMed returns at most 9,999 ids per query) and de-duplicated.
-# The full XML is parsed and each record gets **one** year: the journal issue year (`PubDate`),
-# or the first year in `MedlineDate`. Records whose issue year falls outside 2000–2025 are dropped.
-#
-# **Phase** is assigned from, in order: (1) NLM publication types, (2) the title, (3) the Methods/Design part of a
-# structured abstract, (4) the first phase statement in the abstract. Categories are mutually exclusive:
-# 0, I, I/II, II, II/III, III, IV, *Not stated*. Many non-drug trials (surgery, devices, rehabilitation,
-# behavioural) legitimately have no phase. `phase_source` and `phase_confidence` tell the reviewers which
-# records to check first.
+# # Record-Level Dataset (One Row per Trial Publication)
+# PMIDs are retrieved year by year and de-duplicated, the full PubMed XML is parsed, and each record gets **one** year (the journal issue year). Phase is assigned per record from, in order, the NLM publication type, the title, the Methods part of a structured abstract, then the first phase statement in the abstract, into mutually exclusive categories (0, I, I/II, II, II/III, III, IV, *Not stated*).
 
 # %%
+# =====================================================================
+# PART 1: PARSE PubMed XML
+# =====================================================================
 def fetch_records(pmids, batch=200):
     recs = []
     for i in range(0, len(pmids), batch):
@@ -714,6 +932,7 @@ def parse_article(art):
     mc = art.find("MedlineCitation")
     a = mc.find("Article")
     pmid = mc.findtext("PMID")
+    # One year per record: the journal issue year (or the first year in MedlineDate)
     pd_el = a.find("Journal/JournalIssue/PubDate")
     year = pd_el.findtext("Year") if pd_el is not None else None
     if not year and pd_el is not None:
@@ -743,6 +962,9 @@ def parse_article(art):
             "nct_ids": "; ".join(sorted(ncts)), "_sections": sections, "_pts": pts}
 
 
+# =====================================================================
+# PART 2: PHASE CLASSIFIER (publication type > title > abstract methods > abstract)
+# =====================================================================
 ROMAN = {"0": 0, "i": 1, "ii": 2, "iii": 3, "iv": 4, "1": 1, "2": 2, "3": 3, "4": 4}
 PHASE_RE = re.compile(
     r"\bphase[\s\-]*(0|iv|iii|ii|i|[1-4])\s*[ab]?(?:\s*(?:/|-|–|to|and|or)\s*(?:phase[\s\-]*)?(iv|iii|ii|i|[1-4])\s*[ab]?)?(?![a-z0-9])",
@@ -781,14 +1003,16 @@ def classify_phase(rec):
     return "Not stated", "none", "n/a"
 
 
-# quick unit checks of the phase parser
+# Quick unit checks of the phase parser
 for txt, exp in [("A phase II trial of X", "II"), ("phase I/II study", "I/II"), ("Phase 1b/2 trial", "I/II"),
                  ("randomized phase 3 trial", "III"), ("phase IIb", "II"), ("phase II/III", "II/III"),
                  ("a phase I dose-escalation", "I"), ("Phase 0 window trial", "0"), ("no phase here", None)]:
     assert phase_from_text(txt) == exp, (txt, phase_from_text(txt))
 
 # %%
+# Retrieve every L5 PMID for each subspecialty, then fetch and parse the records once
 membership, all_ids = {}, set()
+print("Starting record retrieval (cached after the first run)...")
 for s in TOP5:
     q = layer(CONCEPT[s], "L5")
     ids = set()
@@ -799,9 +1023,10 @@ for s in TOP5:
     print(f"{s}: {len(ids):,} PMIDs")
 all_ids = sorted(all_ids, key=int)
 records = fetch_records(all_ids)
-print(f"parsed {len(records):,} records")
+print(f"\nParsed {len(records):,} records")
 
 # %%
+# 1. One row per publication, subspecialties as TRUE/FALSE flag columns
 rows = []
 for r in records:
     phase, src, conf = classify_phase(r)
@@ -817,61 +1042,106 @@ master["n_subspecialties"] = master[TOP5].sum(axis=1)
 master["pubmed_url"] = "https://pubmed.ncbi.nlm.nih.gov/" + master.PMID + "/"
 master.to_csv(f"{OUT}/trial_publications_master.csv", index=False)
 
-# consistency check: record-level annual counts vs count-based L5
+# 2. Consistency check: record-level annual counts vs the count-based L5 series
 chk = pd.DataFrame({s: master[master[s]].groupby("year").size() for s in TOP5}).reindex(YEARS).fillna(0).astype(int)
-cb = panel.pivot(index="year", columns="subspecialty", values="L5")[TOP5]
+cb = df_merged.pivot(index="Year", columns="Subspecialty", values="Total_Trials")[TOP5]
+print(f"Master dataset: {len(master):,} unique trial publications")
 print("Max absolute difference, record-level vs count-based annual L5:", int((chk - cb).abs().max().max()))
+
+print("\n--- Phase assigned ---")
 display(master.phase.value_counts())
+print("\n--- Phase source by confidence ---")
 display(pd.crosstab(master.phase_source, master.phase_confidence))
 
 # %% [markdown]
-# ### 7a. Phase composition: counts by 5-year period (not 100% stacks of tiny numbers)
-# v1 plotted yearly 100% stacked areas. A year with 0 trials becomes a blank gap, and a year with
-# 1 trial becomes a 100% bar. Pooling into periods and printing *n* fixes both problems.
-# Bars show phase-labelled publications only. "No stated phase" is printed above each bar because it dominates the
-# non-oncology fields (device, surgical, rehabilitation and behavioural trials, and secondary analyses, have no phase),
-# and it shrinks over time. Phase *trends* therefore partly reflect labelling practice.
+# # Phase Trial Comparison
+# Phase-labelled trial publications by year (all five subspecialties, unique records) and by 5-year period for each subspecialty (2020–25 is 6 years). Publications with no stated phase are counted in the labels, not drawn: device, surgical, rehabilitation and behavioural trials legitimately have no phase, and phase labelling became more common over time.
+
+# %%
+order = ["0", "I", "I/II", "II", "II/III", "III", "III/IV", "IV", "Not stated"]
+shown = order[:-1]
+PHASE_COLORS = [matplotlib.colormaps['viridis'](x) for x in np.linspace(0, 1, len(shown))]
+
+# Aggregate the phase-labelled trial publications by year across the five subspecialties (unique records)
+labelled = master[master.phase != "Not stated"]
+trials_by_year = pd.crosstab(labelled.year, labelled.phase).reindex(index=YEARS, columns=shown, fill_value=0)
+
+# Create the stacked bar chart
+ax = trials_by_year.plot(kind='bar', stacked=True, figsize=(14, 8), color=PHASE_COLORS, width=0.85, edgecolor='white')
+
+# Customize the chart
+plt.title('Phase-Labelled Clinical-Trial Publications by Year, Top 5 Subspecialties Combined (2000-2025)',
+          fontsize=16, fontweight='bold')
+plt.xlabel('Year', fontsize=12)
+plt.ylabel('Number of Trial Publications', fontsize=12)
+plt.xticks(rotation=45)
+plt.legend(title='Trial Phase', loc='upper left', ncol=2)
+plt.grid(axis='y', linestyle='--', alpha=0.7)
+ax.grid(axis='x', visible=False)
+n_ns = int((master.phase == "Not stated").sum())
+plt.figtext(0.5, -0.02, f"Unique records (a publication in two subspecialties is counted once). "
+            f"Publications with no stated phase are not shown (n = {n_ns:,} of {len(master):,}).", ha='center', fontsize=10)
+plt.tight_layout()
+plt.savefig(f"{OUT}/fig2a_phase_by_year_all.png", dpi=200, bbox_inches='tight')
+plt.show()
 
 # %%
 bins = [1999, 2004, 2009, 2014, 2019, 2025]
 labels = ["2000–04", "2005–09", "2010–14", "2015–19", "2020–25"]
-order = ["0", "I", "I/II", "II", "II/III", "III", "III/IV", "IV", "Not stated"]
-shown = order[:-1]
-colors = ["#000004", "#440154", "#3b528b", "#21918c", "#5ec962", "#fde725", "#fdae61", "#f46d43"]
 master["period"] = pd.cut(master.year, bins=bins, labels=labels)
-fig, axes = plt.subplots(1, 5, figsize=(26, 5.8))
+
+# A 3 x 2 grid: one panel per subspecialty, phase-labelled publications by period
+fig, axes = plt.subplots(3, 2, figsize=(18, 18))
+axes = axes.flatten()
 phase_tab = []
-for ax, s in zip(axes, TOP5):
+for idx, s in enumerate(TOP5):
+    ax = axes[idx]
     t = pd.crosstab(master[master[s]].period, master[master[s]].phase).reindex(index=labels, columns=order, fill_value=0)
-    t[shown].plot(kind="bar", stacked=True, ax=ax, color=colors, width=0.8, legend=False, rot=0)
+    t[shown].plot(kind="bar", stacked=True, ax=ax, color=PHASE_COLORS, width=0.8, legend=False, rot=0, edgecolor='white')
+
+    # Label: labelled / total publications, and the % with no stated phase
     for i, (lab_n, tot) in enumerate(zip(t[shown].sum(axis=1), t.sum(axis=1))):
-        ax.text(i, lab_n, f"{lab_n}/{tot}\n{100 * (1 - lab_n / tot):.0f}% n.s.", ha="center", va="bottom", fontsize=7.5)
+        ax.text(i, lab_n, f"{lab_n}/{tot}\n{100 * (1 - lab_n / tot):.0f}% n.s.", ha="center", va="bottom", fontsize=10)
     ax.set_ylim(0, t[shown].sum(axis=1).max() * 1.25)
-    ax.set(title=s, xlabel="", ylabel="Phase-labelled trial publications")
-    t.insert(0, "subspecialty", s); phase_tab.append(t.reset_index())
-handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in colors]
-fig.legend(handles, shown, title="Phase", ncol=len(shown), loc="lower center", bbox_to_anchor=(0.5, -0.06))
-plt.suptitle("Phase-labelled clinical-trial publications by period (labels above bars: labelled/total and % with no stated phase)", fontweight="bold")
-plt.tight_layout(rect=[0, 0.04, 1, 1]); plt.savefig(f"{OUT}/fig2_phase_by_period.png", dpi=200, bbox_inches="tight"); plt.show()
+    ax.set_title(s, fontsize=15, fontweight='bold')
+    ax.set_xlabel('')
+    ax.set_ylabel('Phase-Labelled Trial Publications', fontsize=12)
+    ax.grid(axis='x', visible=False)
+    t.insert(0, "Subspecialty", s)
+    phase_tab.append(t.reset_index())
+
+# Master legend in the empty sixth panel
+axes[5].axis('off')
+handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in PHASE_COLORS]
+axes[5].legend(handles, shown, title="Clinical Trial Phase", title_fontsize=15, fontsize=13, loc='center', ncol=2, frameon=False)
+axes[5].text(0.5, 0.12, "Labels above bars: labelled / total publications\nand % with no stated phase (n.s.)",
+             ha='center', fontsize=12, transform=axes[5].transAxes)
+fig.suptitle('Phase-Labelled Clinical-Trial Publications by Period and Subspecialty (2000-2025)',
+             fontsize=20, fontweight='bold', y=0.995)
+plt.tight_layout(rect=[0, 0, 1, 0.97])
+plt.savefig(f"{OUT}/fig2_phase_by_period.png", dpi=200, bbox_inches='tight')
+plt.show()
+
 phase_tab = pd.concat(phase_tab)
 phase_tab.to_csv(f"{OUT}/phase_by_period.csv", index=False)
 
-# share of phase-labelled trials that are Phase III (or II/III), early vs late period
+# Share of phase-labelled trials that are Phase III (or II/III), early vs late period
 lab = master[~master.phase.isin(["Not stated", "0"])]
 ph3 = []
 for s in TOP5:
     d = lab[lab[s]]
     for per_name, mask in [("2000–2012", d.year <= 2012), ("2013–2025", d.year >= 2013)]:
         x = d[mask]
-        ph3.append({"subspecialty": s, "period": per_name, "phase_labelled_n": len(x),
-                    "phase_III_or_II/III_%": 100 * x.phase.isin(["III", "II/III"]).mean(),
-                    "phase_not_stated_% (all trials)": 100 * (master[master[s] & (master.year <= 2012 if per_name == '2000–2012' else master.year >= 2013)].phase == "Not stated").mean()})
+        in_period = master[s] & (master.year <= 2012 if per_name == "2000–2012" else master.year >= 2013)
+        ph3.append({"Subspecialty": s, "Period": per_name, "Phase_Labelled_n": len(x),
+                    "Phase_III_or_II/III_%": 100 * x.phase.isin(["III", "II/III"]).mean(),
+                    "Phase_Not_Stated_% (all trials)": 100 * (master[in_period].phase == "Not stated").mean()})
+print("--- Late-phase share among phase-labelled trial publications ---")
 display(pd.DataFrame(ph3).round(1))
 
 # %% [markdown]
-# ### 7a-2. Early-phase (first-in-human) intensity: an alternative, testable meaning of "translating"
-# Share of phase-labelled trial publications that are Phase 0, I or I/II, overall and by period (Wilson 95% CI).
-# If neuro-oncology is distinctive, this is where it should show. It is a portfolio comparison, not a growth rate.
+# ### Early-Phase (First-in-Human) Share
+# Share of phase-labelled trial publications that are Phase 0, I or I/II, overall and by period (Wilson 95% CI). This is a portfolio comparison, not a growth rate.
 
 # %%
 EARLY = ["0", "I", "I/II"]
@@ -882,79 +1152,25 @@ for s in TOP5:
         d = lab[lab[s] & mask]
         k, n = int(d.phase.isin(EARLY).sum()), len(d)
         lo, hi = proportion_confint(k, n, method="wilson") if n else (np.nan, np.nan)
-        er.append({"subspecialty": s, "period": per_name, "early_phase_n": k, "phase_labelled_n": n,
-                   "early_phase_%": 100 * k / n if n else np.nan, "CI_low": 100 * lo, "CI_high": 100 * hi})
+        er.append({"Subspecialty": s, "Period": per_name, "Early_Phase_n": k, "Phase_Labelled_n": n,
+                   "Early_Phase_%": 100 * k / n if n else np.nan, "CI_low": 100 * lo, "CI_high": 100 * hi})
 early = pd.DataFrame(er)
 early.to_csv(f"{OUT}/early_phase_share.csv", index=False)
-display(early.pivot(index="subspecialty", columns="period", values="early_phase_%").round(1))
+
+print("--- Early-phase share (%) of phase-labelled trial publications ---")
+display(early.pivot(index="Subspecialty", columns="Period", values="Early_Phase_%").loc[TOP5].round(1))
+print("\n--- With Wilson 95% CI ---")
 display(early.round(1))
 
 # %% [markdown]
-# ### 7b. Spreadsheet (one workbook)
-# **Design:** one *master* sheet with one row per publication (PMID), subspecialties as TRUE/FALSE flag
-# columns (one paper can belong to two subspecialties, so it is never duplicated), and year and phase as
-# columns, not separate tabs. The per-subspecialty tabs are read-only filtered copies for browsing; **edit only the master**.
-# Abstract text is kept out of the master to keep it readable, and appears only in the validation sheet, where reviewers need it.
-
-# %%
-_ILLEGAL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
-
-
-def clean(df):
-    return df.apply(lambda c: c.map(lambda v: _ILLEGAL.sub("", v) if isinstance(v, str) else v))
-
-
-def build_workbook(path):
-    readme = pd.DataFrame({"item": [
-        "Purpose", "Extraction date", "Unit (row)", "Inclusion (L5)", "Year", "Phase", "Subspecialty flags",
-        "Editing rule", "Manual columns", "Search strings", "Validation"], "detail": [
-        "Clinical-trial publications for 5 neurology subspecialties, MEDLINE 2000-2025 (DRAFT v2 search terms - pending mentor sign-off)",
-        EXTRACTION_DATE, "One PubMed record (PMID)",
-        "Subspecialty MeSH Major Topic + humans + English + primary publication type + Clinical Trial [pt]",
-        "Journal issue year (PubDate); each record counted once",
-        "pt > title > abstract methods > abstract first mention; mutually exclusive categories",
-        "TRUE if the record matches that subspecialty's L5 query; records can be TRUE for >1",
-        "Edit only All_Trial_Publications; other tabs are generated copies",
-        "study_design (primary report / secondary analysis / follow-up / pooled), include_final (Y/N), exclusion_reason, reviewer_notes",
-        "See Search_Strategy and Exclusion_Registry sheets", "See Validation_Sample sheet (two independent reviewers)"]})
-    cols = ["PMID", "year", "title", "journal", "phase", "phase_source", "phase_confidence", "randomized",
-            "publication_types", "nct_ids"] + TOP5 + ["n_subspecialties", "major_mesh", "language", "doi", "pubmed_url"]
-    m = clean(master[cols].sort_values(["year", "PMID"]).copy())
-    for c in ["study_design", "include_final", "exclusion_reason", "reviewer_notes"]:
-        m[c] = ""  # manual columns: study_design = primary report / secondary analysis / follow-up / pooled
-    annual = (master.melt(id_vars=["PMID", "year", "phase"], value_vars=TOP5, var_name="subspecialty", value_name="flag")
-              .query("flag").pivot_table(index=["subspecialty", "year"], columns="phase", values="PMID", aggfunc="count", fill_value=0)
-              .reindex(columns=order, fill_value=0))
-    annual["total"] = annual.sum(axis=1)
-    strat = pd.DataFrame([{"subspecialty": s, "layer": L, "query": layer(CONCEPT[s], L)} for s in TOP5 for L in LAYERS])
-    with pd.ExcelWriter(path, engine="openpyxl") as xw:
-        readme.to_excel(xw, sheet_name="README", index=False)
-        strat.to_excel(xw, sheet_name="Search_Strategy", index=False)
-        exclusion_df.to_excel(xw, sheet_name="Exclusion_Registry", index=False)
-        m.to_excel(xw, sheet_name="All_Trial_Publications", index=False)
-        for s in TOP5:
-            m[m[s]].to_excel(xw, sheet_name=s.replace("/", "-")[:31], index=False)
-        annual.reset_index().to_excel(xw, sheet_name="Annual_Counts_by_Phase", index=False)
-        wide.to_excel(xw, sheet_name="Annual_Counts_by_Layer", index=False)
-        overlap.to_excel(xw, sheet_name="Overlap_Matrix")
-        if "validation" in globals():
-            clean(validation).to_excel(xw, sheet_name="Validation_Sample", index=False)
-        for ws in xw.book.worksheets:
-            ws.freeze_panes = "B2"
-            ws.auto_filter.ref = ws.dimensions
-    print("wrote", path)
-
-# %% [markdown]
-# ## 8. Validation sample: how we *know* the search is right (precision)
-# Stratified random sample: 60 records per subspecialty (30 from 2000–2012, 30 from 2013–2025, so a drift in
-# precision over time would show), fixed seed. Two reviewers independently answer four questions per record (Y/N):
+# # Validation Sample (Precision)
+# Stratified random sample, fixed seed: 60 records per subspecialty (30 from 2000–2012 and 30 from 2013–2025, so a drift in precision over time would show). Two reviewers independently answer four Y/N questions per record:
 # 1. `subspecialty_correct`: is the subspecialty a central topic of the paper?
 # 2. `is_trial`: is it a prospective interventional study in humans that reports trial data?
-# 3. `primary_report`: is it the primary report of that trial's results (not a secondary/post-hoc, pooled, or long-term follow-up analysis)?
+# 3. `primary_report`: is it the primary report of that trial's results (not a secondary, pooled or follow-up analysis)?
 # 4. `phase_correct`: is the assigned phase (including "Not stated") correct?
 #
-# Disagreements go to a third person, who fills `ADJ_<question>(Y/N)`. Save the file as `validation_completed.csv` next to
-# the notebook and re-run the next cell: it reports PPV with a Wilson 95% CI per subspecialty and per period, and Cohen's κ.
+# A third person settles disagreements in the `ADJ_` columns. Save the file as `validation_completed.csv` next to the notebook and re-run the scoring cell: it reports PPV (Wilson 95% CI) per subspecialty and period, and Cohen's κ.
 
 # %%
 rng_seed = 20251213
@@ -965,18 +1181,21 @@ for s in TOP5:
         val.append(d[mask].sample(n=min(30, mask.sum()), random_state=rng_seed).assign(sample_stratum=f"{s} | {per_name}"))
 validation = pd.concat(val)
 abstracts = {r["PMID"]: " ".join(t for _, t in r["_sections"]) for r in records}
-validation = validation[["sample_stratum", "PMID", "year", "title", "journal", "phase", "phase_source", "publication_types", "major_mesh", "pubmed_url"]].copy()
+validation = validation[["sample_stratum", "PMID", "year", "title", "journal", "phase", "phase_source",
+                         "publication_types", "major_mesh", "pubmed_url"]].copy()
 validation["abstract"] = validation.PMID.map(abstracts)
+
+# Empty reviewer columns: R1, R2 and the adjudicator (ADJ), one per question
 VAL_Q = ["subspecialty_correct", "is_trial", "primary_report", "phase_correct"]
 for c in [f"{who}_{q}(Y/N)" for who in ["R1", "R2", "ADJ"] for q in VAL_Q] + ["notes"]:
     validation[c] = ""
 validation.to_csv(f"{OUT}/validation_sample_to_review.csv", index=False)
-print(validation.sample_stratum.value_counts().sort_index())
-build_workbook(f"{OUT}/NeuroTrials_2000_2025_DRAFT_v2.xlsx")
+
+print("--- Validation sample: records per stratum ---")
+display(validation.sample_stratum.value_counts().sort_index())
 
 # %%
-
-
+# Scoring: runs once validation_completed.csv exists
 def yn(x):
     return pd.Series(x).astype(str).str.strip().str.upper().str[:1].where(lambda z: z.isin(["Y", "N"]))
 
@@ -1010,21 +1229,70 @@ if os.path.exists("validation_completed.csv"):
                             "PPV_%": 100 * k / n, "CI_low": 100 * lo, "CI_high": 100 * hi, "n": n})
     ppv = pd.DataFrame(out).round(1)
     ppv.to_csv(f"{OUT}/validation_ppv.csv", index=False)
-    display(pd.DataFrame(kap)); display(ppv)
+    print("--- Inter-reviewer agreement ---")
+    display(pd.DataFrame(kap))
+    print("\n--- Precision (PPV) ---")
+    display(ppv)
 else:
     print("validation_completed.csv not found yet: complete the review first.")
 
 # %% [markdown]
-# ## 9. Recall check against ClinicalTrials.gov (how many real trial reports do we miss?)
-# Gold standard: PMIDs that ClinicalTrials.gov links to **interventional** studies for the condition (reference types
-# `RESULT` and `DERIVED`), published 2000–2025 and indexed in MEDLINE. We report two recalls separately:
-# * **concept recall**: share of these PMIDs retrieved by the subspecialty definition at L1 (Major Topic), and
-# * **pipeline recall**: share retrieved at L5, among gold PMIDs that NLM typed as `Clinical Trial`.
-#
-# The registry set is not a perfect gold standard (it includes secondary analyses and misses unregistered trials),
-# and CT.gov condition search is broad (e.g. atrial-fibrillation trials list "stroke" as a condition), so treat this as
-# *relative recall*. Comparing the Major Topic (L1) and any-heading (L0) columns shows the precision/recall trade-off;
-# the two period columns check whether recall drifts over time (drift would bias trends).
+# # Spreadsheet
+# One workbook. The master sheet has one row per publication (PMID), with subspecialties as TRUE/FALSE columns, so a paper in two subspecialties is never duplicated, and year and phase as columns. The per-subspecialty tabs are read-only filtered copies: **edit only the master sheet**. Abstracts appear only in the validation sheet, where reviewers need them.
+
+# %%
+_ILLEGAL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f]")
+
+
+def clean(df):
+    return df.apply(lambda c: c.map(lambda v: _ILLEGAL.sub("", v) if isinstance(v, str) else v))
+
+
+def build_workbook(path):
+    readme = pd.DataFrame({"item": [
+        "Purpose", "Extraction date", "Unit (row)", "Inclusion (L5)", "Year", "Phase", "Subspecialty flags",
+        "Editing rule", "Manual columns", "Search strings", "Validation"], "detail": [
+        "Clinical-trial publications for 5 neurology subspecialties, MEDLINE 2000-2025 (DRAFT v2 search terms - pending mentor sign-off)",
+        EXTRACTION_DATE, "One PubMed record (PMID)",
+        "Subspecialty MeSH Major Topic + humans + English + primary publication type + Clinical Trial [pt]",
+        "Journal issue year (PubDate); each record counted once",
+        "pt > title > abstract methods > abstract first mention; mutually exclusive categories",
+        "TRUE if the record matches that subspecialty's L5 query; records can be TRUE for >1",
+        "Edit only All_Trial_Publications; other tabs are generated copies",
+        "study_design (primary report / secondary analysis / follow-up / pooled), include_final (Y/N), exclusion_reason, reviewer_notes",
+        "See Search_Strategy and Exclusion_Registry sheets", "See Validation_Sample sheet (two independent reviewers)"]})
+    cols = ["PMID", "year", "title", "journal", "phase", "phase_source", "phase_confidence", "randomized",
+            "publication_types", "nct_ids"] + TOP5 + ["n_subspecialties", "major_mesh", "language", "doi", "pubmed_url"]
+    m = clean(master[cols].sort_values(["year", "PMID"]).copy())
+    for c in ["study_design", "include_final", "exclusion_reason", "reviewer_notes"]:
+        m[c] = ""  # manual columns: study_design = primary report / secondary analysis / follow-up / pooled
+    annual = (master.melt(id_vars=["PMID", "year", "phase"], value_vars=TOP5, var_name="subspecialty", value_name="flag")
+              .query("flag").pivot_table(index=["subspecialty", "year"], columns="phase", values="PMID", aggfunc="count", fill_value=0)
+              .reindex(columns=order, fill_value=0))
+    annual["total"] = annual.sum(axis=1)
+    strat = pd.DataFrame([{"Subspecialty": s, "Layer": L, "Query": layer(CONCEPT[s], L)} for s in TOP5 for L in LAYERS])
+    with pd.ExcelWriter(path, engine="openpyxl") as xw:
+        readme.to_excel(xw, sheet_name="README", index=False)
+        strat.to_excel(xw, sheet_name="Search_Strategy", index=False)
+        exclusion_df.to_excel(xw, sheet_name="Exclusion_Registry", index=False)
+        m.to_excel(xw, sheet_name="All_Trial_Publications", index=False)
+        for s in TOP5:
+            m[m[s]].to_excel(xw, sheet_name=s.replace("/", "-")[:31], index=False)
+        annual.reset_index().to_excel(xw, sheet_name="Annual_Counts_by_Phase", index=False)
+        wide.to_excel(xw, sheet_name="Annual_Counts_by_Layer", index=False)
+        overlap.to_excel(xw, sheet_name="Overlap_Matrix")
+        clean(validation).to_excel(xw, sheet_name="Validation_Sample", index=False)
+        for ws in xw.book.worksheets:
+            ws.freeze_panes = "B2"
+            ws.auto_filter.ref = ws.dimensions
+    print("Workbook saved to", path)
+
+
+build_workbook(f"{OUT}/NeuroTrials_2000_2025_DRAFT_v2.xlsx")
+
+# %% [markdown]
+# # Recall Check vs ClinicalTrials.gov
+# Reference set: PMIDs that ClinicalTrials.gov links to **interventional** studies for each condition (reference types `RESULT` and `DERIVED`), published 2000–2025 and indexed in MEDLINE. **Concept recall** is the share found by the subspecialty definition (L1 Major Topic, and L0 any heading for comparison); **pipeline recall** is the share found at L5 among those NLM typed as Clinical Trial. The registry set is not a perfect gold standard, so treat these as relative recall; the two period columns check for drift over time.
 
 # %%
 CTGOV_CONDITIONS = {
@@ -1037,12 +1305,15 @@ CTGOV_CONDITIONS = {
 
 
 def ctgov_pmids(cond, max_pages=200):
+    # ClinicalTrials.gov API v2: PMIDs of results publications linked to interventional studies
     url, token, pmids = "https://clinicaltrials.gov/api/v2/studies", None, set()
     for _ in range(max_pages):
         p = {"query.cond": cond, "filter.advanced": "AREA[StudyType]INTERVENTIONAL", "fields": "NCTId,ReferencesModule", "pageSize": 1000}
         if token:
             p["pageToken"] = token
-        r = requests.get(url, params=p, timeout=120); r.raise_for_status(); d = r.json()
+        r = requests.get(url, params=p, timeout=120)
+        r.raise_for_status()
+        d = r.json()
         for st in d.get("studies", []):
             for ref in st.get("protocolSection", {}).get("referencesModule", {}).get("references", []):
                 if ref.get("type") in ("RESULT", "DERIVED") and ref.get("pmid"):
@@ -1054,6 +1325,7 @@ def ctgov_pmids(cond, max_pages=200):
 
 
 def in_query(pmids, query, chunk=300):
+    # Which of these PMIDs does a PubMed query retrieve?
     hit = set()
     for i in range(0, len(pmids), chunk):
         ids = pmids[i:i + chunk]
@@ -1073,60 +1345,41 @@ for s, cond in CTGOV_CONDITIONS.items():
     l5_hit = in_query(gold_ct, layer(CONCEPT[s], "L5"))
     early_ids = in_query(gold_m, f"{STUDY_START}:2012[dp]")
     late_ids = set(gold_m) - early_ids
-    recall.append({"subspecialty": s, "gold_PMIDs_MEDLINE": len(gold_m),
-                   "concept_recall_% (L1, major topic)": 100 * len(c_hit) / max(len(gold_m), 1),
-                   "concept_recall_% (L0, any heading)": 100 * len(c_any) / max(len(gold_m), 1),
-                   "L1 recall_% 2000-2012": 100 * len(c_hit & early_ids) / max(len(early_ids), 1),
-                   "L1 recall_% 2013-2025": 100 * len(c_hit & late_ids) / max(len(late_ids), 1),
-                   "gold_typed_Clinical_Trial": len(gold_ct), "pipeline_recall_% (L5)": 100 * len(l5_hit) / max(len(gold_ct), 1)})
+    recall.append({"Subspecialty": s, "Gold_PMIDs_MEDLINE": len(gold_m),
+                   "Concept_Recall_% (L1, major topic)": 100 * len(c_hit) / max(len(gold_m), 1),
+                   "Concept_Recall_% (L0, any heading)": 100 * len(c_any) / max(len(gold_m), 1),
+                   "L1_Recall_% 2000-2012": 100 * len(c_hit & early_ids) / max(len(early_ids), 1),
+                   "L1_Recall_% 2013-2025": 100 * len(c_hit & late_ids) / max(len(late_ids), 1),
+                   "Gold_Typed_Clinical_Trial": len(gold_ct),
+                   "Pipeline_Recall_% (L5)": 100 * len(l5_hit) / max(len(gold_ct), 1)})
 recall = pd.DataFrame(recall)
 recall.to_csv(f"{OUT}/recall_vs_clinicaltrials_gov.csv", index=False)
+
+print("--- Recall against ClinicalTrials.gov-linked publications ---")
 display(recall.round(1))
 
 # %% [markdown]
-# ## Appendix A. Why Neurocritical Care had zero-count years in v1
-# 1. v1's string used `"Intensive Care"[MeSH]`, which is **not a MeSH descriptor** (the descriptor is *Critical Care*;
-#    *Intensive Care Units* is a separate one). PubMed reported "quoted phrase not found" and silently dropped the
-#    whole `(TBI OR Coma) AND ICU` branch. Neurocritical care was therefore only papers containing the literal
-#    phrase "neurocritical care", which grew because the phrase caught on (Neurocritical Care Society 2002, journal
-#    2004), not because the field grew. This also produced its 18% "CAGR" and IRR 1.12.
-# 2. With roughly 7–450 such papers per year, most of them reviews and editorials, the phase-filtered counts are 0 in most years.
-#    The 100% stacked plot then divided 0 by (0 + 1e-9), which draws as an empty gap. One trial in a year draws as 100%.
-# 3. `get_pubmed_count()` returned 0 on any network error, so some zeros may not even be real.
-#
-# Neurocritical care is a care setting, not a disease, so a disease-MeSH strategy does not fit it. A defensible
-# definition is *acute brain injury condition (major topic) AND critical-care setting MeSH*. Even then it is far too
-# small (≈ 10 trial publications/yr) for a top-5 comparison, so it is dropped (see the review document).
+# # Neurocritical Care: Why v1 Had Zero-Count Years
+# 1. v1's string used `"Intensive Care"[MeSH]`, which is **not a MeSH descriptor**. PubMed silently dropped the whole `(TBI OR Coma) AND ICU` branch, so Neurocritical Care became papers containing the literal phrase "neurocritical care".
+# 2. With a few hundred such papers per year, most of them reviews and editorials, the phase-filtered counts are 0 in most years, which the 100% stacked plot drew as empty gaps.
+# 3. Neurocritical care is a care setting, not a disease. Even a corrected definition (acute brain injury AND critical-care setting) gives only about 10 trial publications per year, too few for a top-5 comparison.
 
 # %%
 ncc_v1 = '"Neurocritical care"[tiab] OR (("Brain Injuries, Traumatic"[MeSH] OR "Coma"[MeSH]) AND "Intensive Care"[MeSH]) NOT "neonatal intensive care"[tiab]'
 r = pm.esearch(ncc_v1)
 print("PubMed warning for the v1 string:", r.get("warninglist"))
+
 ncc_v2 = ('(("Brain Injuries"[majr] OR "Craniocerebral Trauma"[majr] OR "Subarachnoid Hemorrhage"[majr] OR "Cerebral Hemorrhage"[majr] '
           'OR "Status Epilepticus"[majr] OR "Coma"[majr] OR "Brain Death"[majr] OR "Intracranial Hypertension"[majr] OR "Brain Edema"[majr] '
           'OR "Hypoxia-Ischemia, Brain"[majr]) AND ("Critical Care"[mh] OR "Intensive Care Units"[mh] OR "Critical Illness"[mh]))')
 pm.check(ncc_v2)
-ncc = pd.DataFrame({"year": YEARS,
+
+ncc = pd.DataFrame({"Year": YEARS,
                     "v1 string (as run)": [pm.count(ncc_v1, y) for y in YEARS],
                     "v1: literal phrase only": [pm.count('"Neurocritical care"[tiab]', y) for y in YEARS],
                     "v1 Phase III filter": [pm.count(f"({ncc_v1}) AND (\"Clinical Trial, Phase III\"[pt] OR \"phase III\"[tiab] OR \"phase 3\"[tiab])", y) for y in YEARS],
                     "v2 corrected NCC, L5 trials": [pm.count_unique_year(layer(ncc_v2, "L5"), y) for y in YEARS]})
 ncc.to_csv(f"{OUT}/neurocritical_care_diagnosis.csv", index=False)
-display(ncc.set_index("year").T)
 
-# %% [markdown]
-# ## Appendix B. Methods paragraph (template: fill in the bracketed values from the outputs above)
-# *Data source and search.* We searched MEDLINE via PubMed E-utilities on [EXTRACTION_DATE] for records published
-# 2000–2025. Each subspecialty was defined by MeSH descriptors searched as Major Topic after a descendant-level audit of
-# the MeSH tree, with a priori exclusion of descendant headings whose literature is predominantly owned by other
-# specialties (Supplementary Table S1). Records were restricted to human studies in English, excluding non-primary
-# publication types (Supplementary Table S2). Clinical-trial publications were those indexed with the Clinical Trial
-# publication type (including Phase I–IV and randomized controlled trials). Each record was assigned to the year of its
-# journal issue. Phase was assigned from publication type, title or abstract into mutually exclusive categories.
-# *Validation.* Two reviewers independently assessed a stratified random sample of [300] records (precision [x]%, 95% CI
-# [..]; κ = [..]); recall was estimated against ClinicalTrials.gov-linked publications ([x]%).
-# *Analysis.* Annual counts were modelled with negative-binomial regression (dispersion estimated by maximum likelihood;
-# Newey–West standard errors) using the log of all neurology clinical-trial publications as offset, yielding the annual
-# percent change (APC) in each subspecialty's share. Differences in trend versus neuro-oncology were tested with
-# interaction terms (cluster-robust SEs; Benjamini–Hochberg FDR). Joinpoints (0–2, minimum 4 years per segment) were
-# selected by BIC. Sensitivity analyses excluded 2020–2021 and 2025, and restricted to 2000–2021 (before automated MeSH indexing).
+print("--- Neurocritical care: v1 vs corrected definition, by year ---")
+display(ncc.set_index("Year").T)
