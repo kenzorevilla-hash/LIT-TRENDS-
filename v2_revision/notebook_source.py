@@ -109,7 +109,7 @@ import seaborn as sns
 import statsmodels
 import statsmodels.api as sm
 from statsmodels.stats.multitest import multipletests
-from statsmodels.stats.proportion import proportion_confint
+from statsmodels.stats.proportion import proportion_confint, proportions_ztest
 from IPython.display import display
 
 # Rationale for every change from v1: REVIEW_and_recommendations.md (same folder)
@@ -125,7 +125,8 @@ YEARS = list(range(STUDY_START, STUDY_END + 1))
 OUT = "v2_outputs"
 os.makedirs(OUT, exist_ok=True)
 os.makedirs(".pubmed_cache", exist_ok=True)
-EXTRACTION_DATE = dt.date.today().isoformat()
+# Date the PubMed data were pulled. Re-runs read the cache, so set EXTRACTION_DATE to the original pull date when re-running
+EXTRACTION_DATE = os.environ.get("EXTRACTION_DATE", dt.date.today().isoformat())
 
 # Figure style used throughout (neuro-oncology is highlighted in red)
 sns.set_theme(style="whitegrid")
@@ -907,6 +908,108 @@ print("--- Relative-growth APC (%) under each sensitivity analysis ---")
 display(sens.pivot(index="Subspecialty", columns="Analysis", values="APC_%").loc[TOP5].round(2))
 
 # %% [markdown]
+# # Cross-Sectional Comparison (2021-2025)
+# A snapshot of the latest five years across all nine disease-defined subspecialties (the top five plus the four used only for ranking). Each count is one range query, so each record is counted once. The outcomes are trial publications (L5) and randomized controlled trials (L5 AND `"Randomized Controlled Trial"[pt]`) per 100 primary research articles (L4), with Wilson 95% CIs. *Expected at neurology's rate* applies the trial rate of all neurology to each subspecialty's research output. Neuro-oncology is compared with each subspecialty as a rate ratio (log-normal CI, two-proportion z-test, BH-FDR within each outcome).
+#
+# These range counts were pulled on 2026-12-18, after the main extraction (2026-12-13). Recent-year counts can shift slightly as MEDLINE indexing completes.
+
+# %%
+# =====================================================================
+# PART 1: 2021-2025 SNAPSHOT FOR ALL NINE DISEASE-DEFINED SUBSPECIALTIES
+# =====================================================================
+# One range query per cell (each record counted once). Research = L4 primary research,
+# Trials = L5 clinical-trial publications, RCTs = L5 records also typed "Randomized Controlled Trial".
+CS_START, CS_END = 2021, 2025
+RCT = '"Randomized Controlled Trial"[pt]'
+ALL9 = {**{s: CONCEPT[s] for s in TOP5}, **{k: "(" + " OR ".join(v) + ")" for k, v in RANKING_ONLY_TERMS.items()}}
+
+
+def cs_counts(c):
+    pm.check(f"{layer(c, 'L5')} AND {RCT}")
+    return {"Research": pm.count_range(layer(c, "L4"), CS_START, CS_END),
+            "Trials": pm.count_range(layer(c, "L5"), CS_START, CS_END),
+            "RCTs": pm.count_range(f"{layer(c, 'L5')} AND {RCT}", CS_START, CS_END)}
+
+
+neuro_cs = cs_counts(CONCEPT["All neurology (C10)"])
+neuro_rate = neuro_cs["Trials"] / neuro_cs["Research"]
+cs_rows = []
+for s, c in ALL9.items():
+    k = cs_counts(c)
+    t_lo, t_hi = proportion_confint(k["Trials"], k["Research"], method="wilson")
+    r_lo, r_hi = proportion_confint(k["RCTs"], k["Research"], method="wilson")
+    cs_rows.append({"Subspecialty": s, "In_Top_5": s in TOP5, **k,
+                    "Share_of_Neurology_Research (%)": 100 * k["Research"] / neuro_cs["Research"],
+                    "Share_of_Neurology_Trials (%)": 100 * k["Trials"] / neuro_cs["Trials"],
+                    "Trials_per_100_Research": 100 * k["Trials"] / k["Research"], "Trials_CI_low": 100 * t_lo, "Trials_CI_high": 100 * t_hi,
+                    "RCTs_per_100_Research": 100 * k["RCTs"] / k["Research"], "RCTs_CI_low": 100 * r_lo, "RCTs_CI_high": 100 * r_hi,
+                    "Relative_Trial_Intensity": (k["Trials"] / k["Research"]) / neuro_rate,
+                    "Expected_Trials_at_Neurology_Rate": k["Research"] * neuro_rate,
+                    "Trial_Shortfall": k["Research"] * neuro_rate - k["Trials"]})
+cross_section = pd.DataFrame(cs_rows).sort_values("Trials_per_100_Research").reset_index(drop=True)
+cross_section.to_csv(f"{OUT}/cross_section_2021_2025.csv", index=False)
+
+print(f"--- Cross-sectional snapshot, {CS_START}-{CS_END}: all neurology = {neuro_cs['Research']:,} research articles, "
+      f"{neuro_cs['Trials']:,} trial publications ({100 * neuro_rate:.2f} per 100), {neuro_cs['RCTs']:,} RCTs ---")
+display(cross_section.round(2))
+
+# =====================================================================
+# PART 2: NEURO-ONCOLOGY vs EACH OTHER SUBSPECIALTY (rate ratios, BH-FDR)
+# =====================================================================
+cs = cross_section.set_index("Subspecialty")
+no = cs.loc["Neuro-oncology"]
+rr_rows = []
+for outcome in ["Trials", "RCTs"]:
+    for s in cs.index.drop("Neuro-oncology"):
+        k1, n1, k2, n2 = no[outcome], no["Research"], cs.loc[s, outcome], cs.loc[s, "Research"]
+        rr = (k1 / n1) / (k2 / n2)
+        se = np.sqrt(1 / k1 - 1 / n1 + 1 / k2 - 1 / n2)
+        rr_rows.append({"Outcome": f"{outcome} per research article", "Comparator": s, "Rate_Ratio_NeuroOnc_vs_Comparator": rr,
+                        "CI_low": np.exp(np.log(rr) - 1.96 * se), "CI_high": np.exp(np.log(rr) + 1.96 * se),
+                        "p": proportions_ztest([k1, k2], [n1, n2])[1]})
+cs_rr = pd.DataFrame(rr_rows)
+cs_rr["p_FDR"] = cs_rr.groupby("Outcome").p.transform(lambda x: multipletests(x, method="fdr_bh")[1])
+cs_rr.to_csv(f"{OUT}/cross_section_rate_ratios.csv", index=False)
+
+print("\n--- Neuro-oncology's rate relative to each subspecialty (below 1 = fewer per research article) ---")
+display(cs_rr.round(4))
+
+# %%
+# =====================================================================
+# PART 3: FIGURE - RCTs PER 100 RESEARCH ARTICLES, 2021-2025
+# =====================================================================
+f5 = cross_section.sort_values("RCTs_per_100_Research", ascending=False).reset_index(drop=True)
+neuro_rct = 100 * neuro_cs["RCTs"] / neuro_cs["Research"]
+y = np.arange(len(f5))
+colors = [PALETTE["Neuro-oncology"] if s == "Neuro-oncology" else "#9e9e9e" for s in f5.Subspecialty]
+
+fig, ax = plt.subplots(figsize=(10, 5.5))
+ax.barh(y, f5.RCTs_per_100_Research, color=colors, height=0.65,
+        xerr=[f5.RCTs_per_100_Research - f5.RCTs_CI_low, f5.RCTs_CI_high - f5.RCTs_per_100_Research],
+        error_kw=dict(ecolor="#424242", capsize=3, lw=1))
+for yi, v, hi, k, n in zip(y, f5.RCTs_per_100_Research, f5.RCTs_CI_high, f5.RCTs, f5.Research):
+    ax.text(hi + 0.25, yi, f"{v:.1f}  ({k:,} / {n:,})", va="center", fontsize=9, zorder=4,
+            bbox=dict(facecolor="white", edgecolor="none", pad=1))
+ax.axvline(neuro_rct, color="black", ls="--", lw=1, zorder=3)
+ax.text(neuro_rct + 0.15, -0.75, f"All neurology {neuro_rct:.1f}", fontsize=9, va="bottom")
+ax.set_yticks(y, f5.Subspecialty)
+ax.invert_yaxis()
+ax.set_ylim(len(f5) - 0.5, -1.1)
+ax.set_xlim(0, f5.RCTs_CI_high.max() * 1.45)
+ax.grid(axis="y", visible=False)
+ax.set_xlabel("RCT publications per 100 primary research articles (95% Wilson CI)")
+ax.set_title(f"Randomized controlled trials per 100 research articles, {CS_START}-{CS_END}", fontweight="bold")
+plt.tight_layout()
+plt.savefig(f"{OUT}/fig5_cross_section_rct_rate.png", dpi=300, bbox_inches="tight")
+plt.show()
+
+shortfall = no["Research"] * neuro_cs["RCTs"] / neuro_cs["Research"] - no["RCTs"]
+print(f"Neuro-oncology: {100 * no['Research'] / neuro_cs['Research']:.1f}% of neurology research, "
+      f"{100 * no['Trials'] / neuro_cs['Trials']:.1f}% of trial publications, {100 * no['RCTs'] / neuro_cs['RCTs']:.1f}% of RCTs")
+print(f"At neurology's RCT rate it would have {no['Research'] * neuro_cs['RCTs'] / neuro_cs['Research']:,.0f} RCTs instead of {no['RCTs']:,.0f} "
+      f"(about {shortfall / (CS_END - CS_START + 1):,.0f} fewer per year)")
+
+# %% [markdown]
 # # Record-Level Dataset (One Row per Trial Publication)
 # PMIDs are retrieved year by year and de-duplicated, the full PubMed XML is parsed, and each record gets **one** year (the journal issue year). Phase is assigned per record from, in order, the NLM publication type, the title, the Methods part of a structured abstract, then the first phase statement in the abstract, into mutually exclusive categories (0, I, I/II, II, II/III, III, IV, *Not stated*).
 
@@ -1281,6 +1384,8 @@ def build_workbook(path):
         annual.reset_index().to_excel(xw, sheet_name="Annual_Counts_by_Phase", index=False)
         wide.to_excel(xw, sheet_name="Annual_Counts_by_Layer", index=False)
         overlap.to_excel(xw, sheet_name="Overlap_Matrix")
+        cross_section.to_excel(xw, sheet_name="Cross_Section_2021_2025", index=False)
+        cs_rr.to_excel(xw, sheet_name="Cross_Section_Rate_Ratios", index=False)
         clean(validation).to_excel(xw, sheet_name="Validation_Sample", index=False)
         for ws in xw.book.worksheets:
             ws.freeze_panes = "B2"

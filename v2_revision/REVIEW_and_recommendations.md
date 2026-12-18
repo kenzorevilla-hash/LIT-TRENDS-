@@ -388,15 +388,15 @@ norm in oncology). Stroke's portfolio moved the opposite way, towards phase III.
 Caveat: outside oncology, most trial publications state no phase (device, surgical, rehabilitation and behavioural trials have none),
 so the phase columns describe the *labelled* subset only.
 
-**(f) Recall against ClinicalTrials.gov** (relative recall: MEDLINE PMIDs that CT.gov links as results of interventional trials for each condition):
+**(f) Recall against ClinicalTrials.gov** (relative recall: MEDLINE PMIDs that CT.gov links as results of interventional trials for each condition; the registry is queried live, so the reference set grows slightly between runs):
 
 | Subspecialty | Reference PMIDs (MEDLINE) | Concept recall %, Major Topic (L1) | Concept recall %, any heading (L0) | L1 recall %, 2000–12 | L1 recall %, 2013–25 | …of which typed Clinical Trial | Pipeline recall % (L5) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Neuro-oncology | 1,733 | 73.2 | 74.9 | 75.4 | 72.4 | 1,059 | 78.7 |
-| Vascular/Stroke | 6,225 | 60.1 | 69.0 | 47.6 | 63.3 | 3,625 | 61.0 |
+| Neuro-oncology | 1,736 | 73.2 | 74.8 | 75.2 | 72.4 | 1,061 | 78.6 |
+| Vascular/Stroke | 6,230 | 60.1 | 69.0 | 47.6 | 63.3 | 3,629 | 61.0 |
 | Cognitive/Dementia | 2,518 | 57.6 | 59.8 | 56.3 | 57.8 | 1,401 | 59.8 |
-| Movement Disorders | 1,889 | 64.7 | 66.0 | 73.7 | 62.2 | 1,009 | 64.7 |
-| Neuromuscular | 2,344 | 47.5 | 48.8 | 34.0 | 52.1 | 1,249 | 55.6 |
+| Movement Disorders | 1,893 | 64.8 | 66.0 | 73.7 | 62.3 | 1,009 | 64.7 |
+| Neuromuscular | 2,353 | 47.4 | 48.7 | 33.9 | 52.0 | 1,251 | 55.6 |
 
 * Recall is moderate everywhere. Part of the gap is the reference set: CT.gov conditions are broad (an atrial-fibrillation trial
   lists "stroke"; a diabetes trial lists "neuropathy"), so its PMIDs include papers where the subspecialty is not a central topic.
